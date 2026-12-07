@@ -6,6 +6,7 @@ import { Button, Card, Icon, Label } from 'astro-pure/user'
 import Section from '@/components/home/Section.astro'
 import SkillLayout from '@/components/home/SkillLayout.astro'
 import config from '@/site-config'
+import { getPublicProjects, tienkungMoveIt } from '../../public-projects'
 
 type Lang = 'en' | 'zh'
 
@@ -62,6 +63,7 @@ const copy = {
       },
       {
         heading: 'YOLOv8 and MoveIt 2 based Object Pick-and-Place',
+        resource: tienkungMoveIt,
         subheading: 'Oct 16, 2025 - Dec 29, 2025',
         description:
           'Built a humanoid dual-arm pick-and-place pipeline with YOLOv8 perception, VLM-based target recognition, Isaac Sim validation, ROS2-ZMQ communication, and MoveIt 2 IK planning for simulation-to-hardware grasping.'
@@ -113,6 +115,7 @@ const copy = {
       },
       {
         heading: '基于 YOLOv8 和 MoveIt 2 的物体抓取与放置',
+        resource: tienkungMoveIt,
         subheading: '2025 年 10 月 16 日 - 2025 年 12 月 29 日',
         description:
           '构建人形机器人双臂抓取放置流程，结合 YOLOv8 感知、VLM 目标识别、Isaac Sim 仿真验证、ROS2-ZMQ 通信与 MoveIt 2 IK 规划，实现从仿真到真机的指定物体抓取。'
@@ -200,11 +203,31 @@ if (!images[imagePath])
     </Section>
 
     <Section title={t.projects}>
+      <ul class='grid gap-3 sm:grid-cols-2'>
+        {getPublicProjects(lang).map((project) => (
+          <li class='flex min-w-0 flex-col gap-2 rounded-2xl border bg-muted px-5 py-4'>
+            <h3 class='text-lg font-medium'>
+              <a class='hover:underline focus-visible:underline' href={`${projectHref}/#${project.id}`}>
+                {project.title}
+              </a>
+            </h3>
+            <p class='text-sm text-muted-foreground'>{project.summary}</p>
+            <a class='mt-auto w-fit pt-1 text-sm underline underline-offset-4' href={project.links[0].href}>
+              {project.links[0].label}
+            </a>
+          </li>
+        ))}
+      </ul>
       <div class='flex flex-col gap-6'>
         {
           t.projectCards.map((project) => (
             <Card heading={project.heading} subheading={project.subheading}>
               <p class='text-muted-foreground'>{project.description}</p>
+              {project.resource && (
+                <a class='w-fit text-sm underline underline-offset-4' href={project.resource.href}>
+                  {project.resource[lang]}
+                </a>
+              )}
             </Card>
           ))
         }

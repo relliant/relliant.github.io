@@ -1,6 +1,7 @@
 ---
 import { Button, Card } from 'astro-pure/user'
 import { atomLinks } from '../../atom-links'
+import { getPublicProjects, tienkungMoveIt } from '../../public-projects'
 
 type Lang = 'en' | 'zh'
 
@@ -89,7 +90,8 @@ const copy = {
           'MoveIt 2 configuration and IK solving: Configured MoveIt 2 for the humanoid robot dual arms, enabling the robot to receive Cartesian-space grasp targets, convert them into joint-space commands through inverse kinematics, and execute correct grasping motions through ROS interfaces.'
         ],
         videos: projectVideos.grasping,
-        columns: 'two'
+        columns: 'two',
+        link: { title: tienkungMoveIt.en, href: tienkungMoveIt.href }
       },
       {
         id: 'simulation-and-control-of-the-tiago-mobile-manipulator-in-gazebo',
@@ -146,7 +148,8 @@ const copy = {
           'MoveIt 2 配置与 IK 解算：为人形机器人双臂配置 MoveIt 2，使机器人能够接收笛卡尔空间目标抓取位姿，通过逆运动学转换为关节空间命令，并经由 ROS 接口执行正确抓取动作。'
         ],
         videos: projectVideos.grasping,
-        columns: 'two'
+        columns: 'two',
+        link: { title: tienkungMoveIt.zh, href: tienkungMoveIt.href }
       },
       {
         id: 'simulation-and-control-of-the-tiago-mobile-manipulator-in-gazebo',
@@ -178,6 +181,19 @@ const backHref = isZh ? '/zh' : '/'
     id='content'
   >
     <p>{t.intro}</p>
+
+    {getPublicProjects(lang).map((project) => (
+      <section aria-labelledby={project.id}>
+        <h2 id={project.id} class='scroll-mt-20'>{project.title}</h2>
+        <p>{project.summary}</p>
+        <p>{project.detail}</p>
+        <div class='not-prose flex flex-wrap gap-2'>
+          {project.links.map((link) => (
+            <Button title={link.label} href={link.href} variant='ahead' />
+          ))}
+        </div>
+      </section>
+    ))}
 
     {
       t.projects.map((project) => (
