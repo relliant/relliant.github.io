@@ -4,6 +4,7 @@ import { Image } from 'astro:assets'
 import { Button, Card } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import publicationCover from '@/assets/intro_pic.png'
+import { atomLinks } from '../../../atom-links'
 
 const meta = {
   title: '论文成果',
@@ -41,15 +42,11 @@ const meta = {
             Sim2Real 验证结果。
           </p>
           <div class='mt-3 flex flex-wrap gap-2'>
+            <Button title='DOI 登记（DataCite）' href={atomLinks.doiRecord} target='_blank' variant='ahead' />
+            <Button title='预印本（ResearchGate）' href={atomLinks.preprint} target='_blank' variant='ahead' />
             <Button
-              title='论文预印本'
-              href='https://www.researchgate.net/publication/405276407_ATOM_A_Training_Framework_for_Humanoid_Behavior_Foundation_Models_with_Imperfect_Data'
-              target='_blank'
-              variant='ahead'
-            />
-            <Button
-              title='项目地址'
-              href='https://github.com/relliant/WholeBodyControl-PolicyTraining'
+              title='ROS 2 部署代码'
+              href={atomLinks.deployment}
               target='_blank'
               variant='ahead'
             />

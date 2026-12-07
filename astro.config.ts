@@ -27,7 +27,8 @@ export default defineConfig({
   site: 'https://relliant.github.io',
   // Deploy to root path (user site repo: relliant.github.io)
   base: '/',
-  trailingSlash: 'never',
+  // Pages serves directory URLs; both forms also appear in the site's navigation.
+  trailingSlash: 'ignore',
   // root: './my-project-directory',
   server: { host: true },
   // https://docs.astro.build/en/guides/prefetch/

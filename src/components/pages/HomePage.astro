@@ -30,7 +30,7 @@ const learningControl = [
 const copy = {
   en: {
     location: 'Shenzhen, China',
-    contact: 'Get Contact',
+    contact: 'Contact options',
     about: 'About',
     role: 'Developer / MS Student',
     intro:
@@ -81,7 +81,7 @@ const copy = {
   },
   zh: {
     location: '中国深圳',
-    contact: '联系我',
+    contact: '联系方式',
     about: '关于我',
     role: '开发者 / 硕士研究生',
     intro:
@@ -169,8 +169,7 @@ if (!images[imagePath])
     </div>
 
     <a
-      href='https://github.com/relliant'
-      target='_blank'
+      href={`${aboutHref}#social-networks`}
       class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
     >
       <span class='relative flex items-center justify-center'>
@@ -196,7 +195,7 @@ if (!images[imagePath])
         heading='Shenzhen University'
         subheading={t.degree}
         date={t.educationDate}
-        href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+        href={isZh ? 'https://www.szu.edu.cn/' : 'https://en.szu.edu.cn/'}
       />
     </Section>
 

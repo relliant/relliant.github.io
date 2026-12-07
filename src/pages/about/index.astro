@@ -1,8 +1,7 @@
 ---
-import { Button, Collapse, Spoiler, Timeline } from 'astro-pure/user'
+import { Spoiler, Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import Substats from '@/components/about/Substats.astro'
-import ToolSection from '@/components/about/ToolSection.astro'
 
 const headings = [
   { depth: 2, slug: 'hobbies', text: 'Hobbies' },
@@ -49,8 +48,7 @@ const headings = [
         icon: 'link',
         color: '#2ca5e0',
         link: 'https://www.xiaohongshu.com/user/profile/661dd3e600000000030324b4',
-        text: 'subscribers',
-        api: 'rednote/jiata'
+        text: 'subscribers'
       }
     ]}
   />
@@ -72,7 +70,7 @@ const headings = [
     technical support provided by the following excellent projects/service providers:
   </p>
   <ul>
-    <li>Domain: <a href='#' target='_blank'>Vercel</a></li>
+    <li>Domain: <a href='/'>relliant.github.io</a></li>
     <li>
       Framework & Theme: <a href='https://astro.build/' target='_blank'>Astro</a> + <a
         href='https://github.com/cworld1/astro-theme-pure'
@@ -80,10 +78,10 @@ const headings = [
       >
     </li>
     <li>
-      Site hosting: <a href='https://vercel.com/' target='_blank'>Vercel</a>
+      Site hosting: <a href='https://pages.github.com/' target='_blank'>GitHub Pages</a>
     </li>
     <li>
-      CI/CD: <a href='https://vercel.com/workflow' target='_blank'>Vercel Workflow</a>
+      CI/CD: <a href='https://github.com/relliant/relliant.github.io/actions/workflows/deploy.yml' target='_blank'>GitHub Actions</a>
     </li>
     <li>Comment system: <a href='https://waline.js.org' target='_blank'>Waline</a></li>
     <li>
