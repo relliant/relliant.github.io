@@ -1,36 +1,36 @@
 /* Theme */
 :root {
   /* Primary */
-  --primary: 200 29% 45%;
+  --primary: 173 60% 27%;
   /* Foreground */
-  --foreground: 240 10% 3.9%;
-  --muted-foreground: 240 3.8% 28.1%;
+  --foreground: 208 25% 13%;
+  --muted-foreground: 208 13% 33%;
   /* Background */
-  --background: 210 33% 99%;
-  --muted: 240 4.8% 96%;
-  --card: 0 0% 90%;
+  --background: 45 25% 98%;
+  --muted: 180 13% 94%;
+  --card: 45 27% 99%;
 
   /* Basic */
-  --border: 240 5.9% 88%;
-  --input: 240 5.9% 90%;
-  --ring: 240 5.9% 10%;
+  --border: 185 12% 82%;
+  --input: 185 12% 83%;
+  --ring: 173 60% 27%;
   --radius: 0.5rem;
 }
 .dark {
   /* Primary */
-  --primary: 195 95% 85%;
+  --primary: 167 51% 73%;
   /* Foreground */
-  --foreground: 0 0% 98%;
-  --muted-foreground: 240 5% 74.9%;
+  --foreground: 150 12% 95%;
+  --muted-foreground: 201 13% 77%;
   /* Background */
-  --background: 240 20.54% 5.2%;
-  --muted: 240 5.9% 13%;
-  --card: 240 3.7% 24.9%;
+  --background: 203 24% 9%;
+  --muted: 201 19% 14%;
+  --card: 201 17% 16%;
 
   /* Basic */
-  --border: 240 3.7% 22.9%;
-  --input: 240 3.7% 17.9%;
-  --ring: 240 4.9% 83.9%;
+  --border: 199 13% 27%;
+  --input: 199 13% 28%;
+  --ring: 167 51% 73%;
 }
 :root {
   --un-default-border-color: hsl(var(--border) / 1);

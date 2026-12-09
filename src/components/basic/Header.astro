@@ -39,7 +39,7 @@ const languageTitle = isZh ? 'EN' : '中文'
     class='z-30 text-xl font-medium group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
     style='transition:margin-inline 0.3s'
     href={isZh ? '/zh' : '/'}
-    aria-label='Brand'>{config.title}</a
+    aria-label={isZh ? '罗思雨 · 首页' : `${config.author} · Home`}>{isZh ? '罗思雨' : config.author}</a
   >
 
   <div class='flex items-center gap-x-2'>
@@ -54,7 +54,7 @@ const languageTitle = isZh ? 'EN' : '中文'
             <a
               href={item.link}
               class='w-full flex-none grow py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
-              aria-label='Nav menu item'
+              aria-current={currentPath.replace(/\/$/, '') === item.link ? 'page' : undefined}
               data-astro-prefetch
             >
               {item.title}
@@ -90,6 +90,8 @@ const languageTitle = isZh ? 'EN' : '中文'
       </button>
       <button
         id='toggleMenu'
+        aria-controls='headerExpandContent'
+        aria-expanded='false'
         class='rounded-md border p-1.5 transition-colors hover:bg-border sm:hidden sm:group-[.not-top]:rounded-xl'
       >
         <span class='sr-only'>Menu</span>
@@ -134,8 +136,16 @@ const languageTitle = isZh ? 'EN' : '中文'
       })
 
       // Menu
-      this.querySelector('#toggleMenu')?.addEventListener('click', () => {
-        this.classList.toggle('expanded')
+      const menuButton = this.querySelector<HTMLButtonElement>('#toggleMenu')
+      menuButton?.addEventListener('click', () => {
+        menuButton.setAttribute('aria-expanded', String(this.classList.toggle('expanded')))
+      })
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && this.classList.contains('expanded')) {
+          this.classList.remove('expanded')
+          menuButton?.setAttribute('aria-expanded', 'false')
+          menuButton?.focus()
+        }
       })
     }
   }
@@ -179,8 +189,10 @@ const languageTitle = isZh ? 'EN' : '中文'
   }
 
   /* header menu */
-  @media (max-width: 640px) {
+  header-component a[aria-current='page'] { color: hsl(var(--primary)); }
+  @media (max-width: 639px) {
     #headerExpandContent {
+      visibility: hidden;
       grid-template-rows: 0fr;
       transition:
         opacity 0.3s,
@@ -189,6 +201,8 @@ const languageTitle = isZh ? 'EN' : '中文'
         grid-template-rows 0.3s;
     }
     .expanded #headerExpandContent {
+      visibility: visible;
+      background-color: hsl(var(--background));
       grid-template-rows: 1fr;
     }
     .expanded.not-top #headerExpandContent {
@@ -213,7 +227,7 @@ const languageTitle = isZh ? 'EN' : '中文'
       opacity: 0;
       border-bottom: 1px solid transparent;
     }
-    header-component:not(.not-top) #headerExpandContent::after {
+    header-component.expanded:not(.not-top) #headerExpandContent::after {
       visibility: visible;
       bottom: -1rem;
       opacity: 1;

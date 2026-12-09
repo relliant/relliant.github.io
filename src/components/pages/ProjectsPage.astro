@@ -1,7 +1,9 @@
 ---
-import { Button, Card } from 'astro-pure/user'
+import { Button } from 'astro-pure/user'
+
 import { atomLinks } from '../../atom-links'
 import { getPublicProjects, tienkungMoveIt } from '../../public-projects'
+import ProjectFilms from '../projects/ProjectFilms.astro'
 
 type Lang = 'en' | 'zh'
 
@@ -12,45 +14,10 @@ interface Props {
 const { lang = 'en' } = Astro.props
 const isZh = lang === 'zh'
 
-const projectVideos = {
-  tracking: [
-    {
-      src: '/videos/project_1_demo_1.mp4',
-      poster: '/images/social-card.png'
-    },
-    { src: '/videos/atom_final_demo.mp4' }
-  ],
-  conducting: [
-    {
-      src: '/videos/project2_demo3.mp4',
-      poster: '/images/social-card.png'
-    },
-    {
-      src: '/videos/project2_demo2.mp4',
-      poster: '/images/social-card.png'
-    },
-    {
-      src: '/videos/conducting_demo_1.mp4',
-      poster: '/images/social-card.png'
-    }
-  ],
-  grasping: [
-    {
-      src: '/videos/grasp_ik_demo1.mp4',
-      poster: '/images/social-card.png'
-    },
-    {
-      src: '/videos/grasp_ik_demo2.mp4',
-      poster: '/images/social-card.png'
-    }
-  ]
-}
-
 const copy = {
   en: {
     back: 'Back',
     title: 'Projects',
-    intro: 'Detailed project portfolio and technical highlights.',
     projects: [
       {
         id: 'deployment-of-a-full-body-motion-control-algorithm-for-humanoid-robots',
@@ -62,8 +29,6 @@ const copy = {
           'Real-robot deployment (Sim2Real): To address dynamics gaps on hardware, applied domain randomization and delayed-signal enhancement for improved robustness, and ultimately achieved zero-shot trajectory tracking and stable walking on the Walker Tienkung robot.',
           'Paper writing: Based on this project, summarized the research outcomes and prepared the paper ATOM: A Training Framework for Humanoid Behavior Foundation Models with Imperfect Data, currently submitted to NeurIPS 2026 (under review).'
         ],
-        videos: projectVideos.tracking,
-        columns: 'two',
         link: { title: 'ROS 2 deployment code', href: atomLinks.deployment }
       },
       {
@@ -75,9 +40,10 @@ const copy = {
           'Upper-body control model training: Built a parallel simulation environment in Isaac Lab and trained a stable upper-body control policy with reinforcement learning, enabling stable walking together with simple and reliable upper-limb motions.',
           'Control system deployment: Designed a fused architecture for dual-arm control and lower-body balance, and fed smoothed target joint angles into the low-level PD controller at 50Hz, achieving high-fidelity, jitter-free conducting motions on real hardware.'
         ],
-        videos: projectVideos.conducting,
-        columns: 'three',
-        link: { title: 'Motion retargeting code', href: 'https://github.com/relliant/WBC-data-processing' }
+        link: {
+          title: 'Motion retargeting code',
+          href: 'https://github.com/relliant/WBC-data-processing'
+        }
       },
       {
         id: 'yolov8-and-moveit2-based-object-pick-and-place',
@@ -89,8 +55,6 @@ const copy = {
           'VLM deployment and object recognition: Deployed a VLM on the robot body so the robot could identify target objects, and used camera calibration to perform accurate TF transformations from perception results to the target grasp pose.',
           'MoveIt 2 configuration and IK solving: Configured MoveIt 2 for the humanoid robot dual arms, enabling the robot to receive Cartesian-space grasp targets, convert them into joint-space commands through inverse kinematics, and execute correct grasping motions through ROS interfaces.'
         ],
-        videos: projectVideos.grasping,
-        columns: 'two',
         link: { title: tienkungMoveIt.en, href: tienkungMoveIt.href }
       },
       {
@@ -108,7 +72,6 @@ const copy = {
   zh: {
     back: '返回',
     title: '项目经历',
-    intro: '详细项目经历与技术亮点。',
     projects: [
       {
         id: 'deployment-of-a-full-body-motion-control-algorithm-for-humanoid-robots',
@@ -120,8 +83,6 @@ const copy = {
           '真机部署（Sim2Real）：针对真机动力学差异，加入域随机化与延迟信号增强以提升鲁棒性，最终在 Walker Tienkung 机器人上实现零样本轨迹跟踪与稳定行走。',
           '论文撰写：基于该项目总结研究成果并撰写论文 ATOM: A Training Framework for Humanoid Behavior Foundation Models with Imperfect Data，目前投稿 NeurIPS 2026（审稿中）。'
         ],
-        videos: projectVideos.tracking,
-        columns: 'two',
         link: { title: 'ROS 2 部署代码', href: atomLinks.deployment }
       },
       {
@@ -133,8 +94,6 @@ const copy = {
           '上半身控制模型训练：在 Isaac Lab 中搭建并行仿真环境，使用强化学习训练稳定的上半身控制策略，使机器人能够在保持稳定行走的同时执行简洁可靠的上肢动作。',
           '控制系统部署：设计双臂控制与下肢平衡融合架构，并以 50Hz 将平滑后的目标关节角输入底层 PD 控制器，在真机上实现高保真、低抖动的指挥动作。'
         ],
-        videos: projectVideos.conducting,
-        columns: 'three',
         link: { title: '动作重定向代码', href: 'https://github.com/relliant/WBC-data-processing' }
       },
       {
@@ -147,8 +106,6 @@ const copy = {
           'VLM 模型部署与物体识别：在机器人本体上部署 VLM，使机器人能够识别指定物品，并通过相机标定完成准确的 TF 转换，得到目标抓取位置。',
           'MoveIt 2 配置与 IK 解算：为人形机器人双臂配置 MoveIt 2，使机器人能够接收笛卡尔空间目标抓取位姿，通过逆运动学转换为关节空间命令，并经由 ROS 接口执行正确抓取动作。'
         ],
-        videos: projectVideos.grasping,
-        columns: 'two',
         link: { title: tienkungMoveIt.zh, href: tienkungMoveIt.href }
       },
       {
@@ -166,84 +123,145 @@ const copy = {
 }
 
 const t = copy[lang]
-const backHref = isZh ? '/zh' : '/'
+const backHref = isZh ? '/zh/' : '/'
+const publicProjects = getPublicProjects(lang)
+const indexTitle = isZh ? '跳转到项目' : 'Jump to a project'
 ---
 
-<Button title={t.back} href={backHref} variant='back' />
-<main class='mt-6 lg:mt-10'>
-  <div id='content-header' class='animate'>
-    <h1 class='mb-6 mt-6 text-3xl font-medium sm:mt-10'>{t.title}</h1>
-  </div>
+<main class='portfolio' id='content'>
+  <header id='content-header'>
+    <Button title={t.back} href={backHref} variant='back' />
+    <h1>{t.title}</h1>
+    <details class='project-index'>
+      <summary>{indexTitle}</summary>
+      <nav aria-label={indexTitle}>
+        {publicProjects.map((project) => <a href={`#${project.id}`}>{project.title}</a>)}
+        {t.projects.map((project) => <a href={`#${project.id}`}>{project.title}</a>)}
+      </nav>
+    </details>
+  </header>
 
-  <section
-    aria-label={t.title}
-    class='animate prose mt-8 max-w-none text-base md:min-w-[45ch]'
-    id='content'
-  >
-    <p>{t.intro}</p>
-
-    {getPublicProjects(lang).map((project) => (
-      <section aria-labelledby={project.id}>
-        <h2 id={project.id} class='scroll-mt-20'>{project.title}</h2>
-        <p>{project.summary}</p>
+  {
+    publicProjects.map((project) => (
+      <section class='entry' aria-labelledby={project.id}>
+        <h2 id={project.id}>{project.title}</h2>
+        <p class='lead'>{project.summary}</p>
         {(Array.isArray(project.detail) ? project.detail : [project.detail]).map((paragraph) => (
           <p>{paragraph}</p>
         ))}
-        <div class='not-prose flex flex-wrap gap-2'>
+        <div class='resources'>
           {project.links.map((link) => (
             <Button title={link.label} href={link.href} variant='ahead' />
           ))}
         </div>
+        <ProjectFilms projectId={project.id} {lang} />
       </section>
-    ))}
+    ))
+  }
 
-    {
-      t.projects.map((project) => (
-        <>
-          <h2 id={project.id}>{project.title}</h2>
-          <Card subheading={project.date}>
-            <ul class='ms-4 list-disc text-muted-foreground'>
-              {project.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-            {'videos' in project && project.videos && (
-              <div
-                class:list={[
-                  'not-prose mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2',
-                  project.columns === 'three' && 'lg:grid-cols-3'
-                ]}
-              >
-                {project.videos.map((video) => (
-                  <video
-                    class='aspect-video w-full rounded-xl border object-contain'
-                    controls
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload='metadata'
-                    poster={video.poster}
-                  >
-                    <source src={video.src} type='video/mp4' />
-                    Your browser does not support the video tag.
-                  </video>
-                ))}
-              </div>
-            )}
-            {'link' in project && project.link && (
-              <div class='not-prose mt-3'>
-                <Button
-                  title={project.link.title}
-                  href={project.link.href}
-                  target='_blank'
-                  variant='ahead'
-                />
-              </div>
-            )}
-          </Card>
-        </>
-      ))
-    }
-  </section>
+  {
+    t.projects.map((project) => (
+      <section class='entry' aria-labelledby={project.id}>
+        <h2 id={project.id}>{project.title}</h2>
+        <p class='date'>{project.date}</p>
+        <ul>
+          {project.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        {'link' in project && project.link && (
+          <div class='resources'>
+            <Button
+              title={project.link.title}
+              href={project.link.href}
+              target='_blank'
+              variant='ahead'
+            />
+          </div>
+        )}
+        <ProjectFilms projectId={project.id} {lang} />
+      </section>
+    ))
+  }
 </main>
+
+<style>
+  .portfolio {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 0 4rem;
+  }
+  h1,
+  h2 {
+    color: hsl(var(--foreground));
+    font-weight: 650;
+    text-wrap: balance;
+  }
+  h1 {
+    margin: 1.15rem 0 1.5rem;
+    font-size: clamp(2.7rem, 5vw, 4.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 2.15rem);
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    scroll-margin-top: 6rem;
+  }
+  .project-index {
+    margin-bottom: 1.75rem;
+  }
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    font-weight: 600;
+    color: hsl(var(--primary));
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0.5rem 1.5rem;
+    margin: 1rem 0;
+  }
+  nav a {
+    text-underline-offset: 0.22em;
+    font-size: 0.93rem;
+  }
+  nav a:hover,
+  nav a:focus-visible {
+    text-decoration: underline;
+  }
+  .entry {
+    border-top: 1px solid hsl(var(--border));
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+  }
+  .entry > p,
+  .entry > ul {
+    max-width: 76ch;
+    margin: 0.8rem 0 0;
+    line-height: 1.7;
+    color: hsl(var(--muted-foreground));
+  }
+  .entry > .lead {
+    font-size: 1.08rem;
+    color: hsl(var(--foreground));
+  }
+  .entry > .date {
+    font-size: 0.86rem;
+  }
+  .entry > ul {
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+  }
+  li + li {
+    margin-top: 0.55rem;
+  }
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+</style>

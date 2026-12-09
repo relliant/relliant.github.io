@@ -1,0 +1,82 @@
+---
+import { getProjectFilms } from '../../project-films'
+
+interface Props {
+  projectId: string
+  lang: 'en' | 'zh'
+}
+
+const { projectId, lang } = Astro.props
+const films = getProjectFilms(projectId, lang)
+const isZh = lang === 'zh'
+---
+
+{
+  films.length > 0 && (
+    <div class='films' role='group' aria-label={isZh ? '项目录像' : 'Project films'}>
+      {films.map((film, index) => (
+        <figure>
+          <video
+            controls
+            playsinline
+            preload='none'
+            poster={film.poster}
+            aria-labelledby={`${projectId}-film-${index}`}
+            aria-describedby={`${projectId}-caption-${index}`}
+          >
+            <source src={film.src} type='video/mp4' />
+            <a href={film.src}>{isZh ? '打开 MP4 视频' : 'Open the MP4 video'}</a>
+          </video>
+          <figcaption>
+            <strong id={`${projectId}-film-${index}`}>{film.title}</strong>
+            <span id={`${projectId}-caption-${index}`}>{film.caption}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .films {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem 1.25rem;
+    margin-top: 1.65rem;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  figure:only-child {
+    max-width: 46rem;
+  }
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    border-radius: 0.6rem;
+    background: #111719;
+    border: 1px solid hsl(var(--border));
+  }
+  video:focus-visible {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+  figcaption {
+    display: grid;
+    gap: 0.28rem;
+    padding: 0.7rem 0.1rem 0;
+  }
+  figcaption strong {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    font-weight: 650;
+  }
+  figcaption span {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+</style>
