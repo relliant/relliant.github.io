@@ -6,9 +6,57 @@ export const tienkungMoveIt = {
 
 export function getPublicProjects(lang: 'en' | 'zh') {
   const text = (en: string, zh: string) => (lang === 'en' ? en : zh)
+  const agentHarness = 'https://github.com/relliant/agentic_robotics'
+  const wlaDeployment = 'https://github.com/relliant/WLA-deploy'
   const supermimic = 'https://github.com/relliant/supermimic'
 
   return [
+    {
+      id: 'embodied-agent-evaluation',
+      title: text('Cross-engine evaluation of humanoid agents', '具身 Agent 跨引擎评测'),
+      summary: text(
+        'Built an ATLAS-based evaluation harness in Isaac Sim and MuJoCo to test how a G1 agent plans new tasks and selects skills without task-specific fine-tuning.',
+        '基于 ATLAS 搭建 Isaac Sim 与 MuJoCo 双后端评测框架，检验 Agent 能否在未经专项微调的情况下，为 G1 拆解新任务、选择已有技能。'
+      ),
+      detail: text(
+        'In box-carrying and drawer-opening tasks, the agent plans from RGB-D observations and can call SAM3 to locate objects. A separate evaluator checks the simulated scene. In one drawer trial it caught a premature finish because the drawer had not reached the required opening.',
+        '在搬箱和开抽屉任务中，Agent 根据 RGB-D 观测规划下一步，可调用 SAM3 定位物体。独立评测器根据仿真状态核对结果。在一次开抽屉测试中，它发现 Agent 提前报告了完成，此时抽屉开度仍未达标。'
+      ),
+      links: [
+        { label: text('Evaluation code', '查看评测代码'), href: agentHarness },
+        {
+          label: text('Task configurations and results (Chinese)', '任务配置与评测记录'),
+          href: `${agentHarness}/blob/main/docs/task_authoring.md`
+        },
+        {
+          label: text('Decision replay guide', '决策回放说明'),
+          href: `${agentHarness}/blob/main/docs/model_process_video.md`
+        }
+      ]
+    },
+    {
+      id: 'wla-g1-deployment',
+      title: text('MD-WLA deployment on Unitree G1', 'MD-WLA 的 G1 真机部署'),
+      summary: text(
+        'Connected MD-WLA inference on Thor to the G1 body controller and Revo2 hands so the robot can execute motion plans from camera images and joint observations.',
+        '将 Thor 上的 MD-WLA 推理接入宇树 G1 的身体控制器和 Revo2 灵巧手，让机器人根据相机画面和关节状态执行动作计划。'
+      ),
+      detail: text(
+        'On G1, SONIC decodes the body-motion tokens while a separate controller sends targets to the hands. To diagnose grasping errors, a read-only viewer shows the camera feed alongside the model’s hand targets and the positions measured by the Revo2 hands.',
+        'G1 端用 SONIC 解码身体动作 token，通过独立的手部控制器执行双手目标。排查抓握偏差时，可以在只读监控页上对照相机画面、模型给出的手部目标和 Revo2 的实测位置。'
+      ),
+      links: [
+        { label: text('Deployment code', '查看部署代码'), href: wlaDeployment },
+        {
+          label: text('Runtime data flow (Chinese)', '推理与执行的数据流'),
+          href: `${wlaDeployment}/blob/main/docs/md_wla_runtime_pipeline.md`
+        },
+        {
+          label: text('Monitoring guide', '监控与诊断说明'),
+          href: `${wlaDeployment}/blob/main/docs/md_wla_web_viewer.md`
+        }
+      ]
+    },
     {
       id: 'sonic-data-reuse',
       title: text(
