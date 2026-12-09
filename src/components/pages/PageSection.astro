@@ -1,0 +1,78 @@
+---
+import { GlassLink } from '@/components/portfolio/GlassActions'
+
+interface Props {
+  title: string
+  backHref?: string
+  backLabel?: string
+  class?: string
+}
+const { title, backHref = '/', backLabel = 'Back', class: className } = Astro.props
+---
+
+<main class:list={['site-section', className]}>
+  <header class='site-section-heading' id='content-header'>
+    <h1>{title}</h1>
+    <GlassLink client:visible icon='back' href={backHref} label={backLabel} />
+  </header>
+  <div id='content' class='site-section-body'><slot /></div>
+</main>
+
+<style>
+  .site-section {
+    width: 100%;
+    max-width: 62rem;
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 4.2vw, 3.5rem) 3rem;
+  }
+  .site-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--rail);
+  }
+  .site-section-heading h1 {
+    margin: 0;
+    color: hsl(var(--foreground));
+    font-family: var(--display-font);
+    font-size: clamp(2.35rem, 3.2vw, 2.75rem);
+    font-weight: var(--display-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .site-section-body {
+    min-width: 0;
+    padding-top: clamp(1.25rem, 2.4vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+  .site-section-body :global(.topic-list) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .site-section-body :global(.topic-list a) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rail);
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+  .site-section-body :global(.topic-list a:hover) {
+    background: hsl(var(--muted));
+  }
+  .site-section-body :global(.empty-state) {
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    border-radius: 1.5rem;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    line-height: 1.65;
+  }
+</style>

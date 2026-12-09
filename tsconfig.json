@@ -4,6 +4,8 @@
   "compilerOptions": {
     // Basic
     "allowJs": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
     // Building for a library
     "declaration": true,
     // Code runs in the DOM

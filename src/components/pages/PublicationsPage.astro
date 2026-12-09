@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets'
+
+import PageSection from '@/components/pages/PageSection.astro'
+import { GlassLink } from '@/components/portfolio/GlassActions'
+
+import type { PortfolioLanguage } from '../../portfolio-types'
+import { getProjectGroups } from '../../resume-projects'
+
+interface Props {
+  lang: PortfolioLanguage
+}
+const { lang } = Astro.props
+const isZh = lang === 'zh'
+const home = isZh ? '/zh/' : '/'
+const projects = getProjectGroups(lang).flatMap((group) => group.items)
+---
+
+<PageSection
+  title={isZh ? '论文成果' : 'Publications'}
+  backHref={home}
+  backLabel={isZh ? '返回首页' : 'Back to home'}
+>
+  <div class='publication-list'>
+    {
+      projects.map(
+        ({ id, date, publication, summary, links }) =>
+          publication && (
+            <article class='publication' id={id}>
+              <div class='paper-meta'>
+                <>
+                  <span>{publication.status}</span>
+                  <span>{date}</span>
+                </>
+              </div>
+              <h2 lang='en'>{publication.title}</h2>
+              <p>{summary}</p>
+              {publication.cover && (
+                <Image
+                  src={publication.cover}
+                  alt={isZh ? 'ATOM 论文配图' : 'Figure from the ATOM preprint'}
+                  class='paper-figure'
+                  loading='lazy'
+                />
+              )}
+              <div class='paper-links'>
+                <GlassLink
+                  client:visible
+                  href={`${home}projects/#${id}`}
+                  label={isZh ? '项目与实验结果' : 'Project and results'}
+                />
+                {links
+                  .filter((link) => !link.href.startsWith('#'))
+                  .map((link) => (
+                    <a href={link.href} target='_blank' rel='noopener noreferrer'>
+                      {link.label} <span aria-hidden='true'>↗</span>
+                    </a>
+                  ))}
+              </div>
+            </article>
+          )
+      )
+    }
+  </div>
+</PageSection>
+
+<style>
+  .publication-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .publication {
+    min-width: 0;
+    padding: clamp(1.15rem, 3vw, 2.4rem);
+    border-radius: 1.7rem;
+    background: hsl(var(--muted));
+    scroll-margin-top: 5.5rem;
+  }
+  .paper-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    justify-content: space-between;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .publication h2 {
+    max-width: 29em;
+    margin: 0.85rem 0 0;
+    font:
+      400 clamp(1.45rem, 2.5vw, 2.05rem)/1.18 'Cal Sans',
+      var(--body-font);
+    text-wrap: balance;
+  }
+  .publication p {
+    max-width: 75ch;
+    margin: 0.9rem 0 0;
+    line-height: 1.68;
+  }
+  .paper-figure {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.15rem;
+    border-radius: 0.85rem;
+  }
+  .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1.35rem;
+  }
+  .paper-links > a {
+    padding-block: 0.4rem;
+    font-size: 0.86rem;
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--foreground) / 0.28);
+    text-underline-offset: 0.22em;
+  }
+  .paper-links > a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

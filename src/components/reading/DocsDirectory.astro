@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+import { getBlogCollection } from 'astro-pure/server'
+import { cn } from 'astro-pure/utils'
+
+interface Props {
+  title?: boolean
+  class?: string
+}
+const { title = true, class: className } = Astro.props
+const docs = (await getBlogCollection('docs')) as CollectionEntry<'docs'>[]
+const categoryLabels: Record<string, string> = {
+  setup: 'Setup',
+  integrations: 'Integrations',
+  advanced: 'Advanced',
+  other: 'Other'
+}
+const categoryFor = (id: string) => (id.includes('/') ? id.split('/')[0] : 'other')
+const categoryIds = [
+  ...new Set([...Object.keys(categoryLabels), ...docs.map((doc) => categoryFor(doc.id))])
+]
+const currentPath = Astro.url.pathname.replace(/\/$/, '')
+---
+
+<nav class={cn('docs-directory not-prose', className)} aria-label='Documentation'>
+  {title && <h2>Docs</h2>}
+  <ul>
+    {
+      categoryIds.map((id) => {
+        const entries = docs
+          .filter((doc) => categoryFor(doc.id) === id)
+          .sort((a, b) => a.data.order - b.data.order)
+        return (
+          entries.length > 0 && (
+            <li>
+              <h3>{categoryLabels[id] ?? id}</h3>
+              <ul>
+                {entries.map((doc) => (
+                  <li>
+                    <a
+                      href={`/docs/${doc.id}`}
+                      aria-current={currentPath === `/docs/${doc.id}` ? 'page' : undefined}
+                    >
+                      {doc.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          )
+        )
+      })
+    }
+  </ul>
+</nav>

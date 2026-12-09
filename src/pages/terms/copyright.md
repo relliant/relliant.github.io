@@ -2,9 +2,11 @@
 layout: '@/layouts/IndividualPage.astro'
 
 title: 'Copyright'
-description: 'Effective date: 2024-11-26'
+description: 'Credits for papers, code, images, and demonstrations.'
 language: 'En'
 back: '/terms'
 ---
 
-It may be recommended to generate policies from [PolicyMaker.io](https://policymaker.io).
+The [project descriptions](/projects/) identify my role and the work of collaborators. The [publication list](/docs/) links to papers and preprints where author credits are available.
+
+For code, figures, or footage you would like to reuse, check the license or credit accompanying that item. You can [contact me](/about/#social-networks) about materials shown here.

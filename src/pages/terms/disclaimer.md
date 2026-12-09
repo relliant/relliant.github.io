@@ -2,9 +2,11 @@
 layout: '@/layouts/IndividualPage.astro'
 
 title: 'Disclaimer'
-description: 'Last updated: 2024-11-26'
+description: 'How to read project results and publication status.'
 language: 'En'
 back: '/terms'
 ---
 
-It may be recommended to generate policies from [PolicyMaker.io](https://policymaker.io).
+The [project pages](/projects/) describe the conditions under which results were measured. Video captions identify simulations, replays, and hardware demonstrations so you can see which setting produced each result.
+
+The [publication list](/docs/) gives each paper’s submission status. Where a public preprint is available, the entry links to that version.

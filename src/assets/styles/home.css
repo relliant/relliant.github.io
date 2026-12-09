@@ -1,0 +1,391 @@
+.home .hero {
+  display: grid;
+  gap: 1.45rem;
+}
+.home .hero-copy {
+  min-width: 0;
+}
+.home .identity {
+  display: flex;
+  align-items: center;
+  gap: 0.64rem;
+}
+.home .portrait {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.home .eyebrow,
+.home .date {
+  color: hsl(var(--muted-foreground));
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace;
+  font-size: 0.76rem;
+}
+.home .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  line-height: 1.5;
+}
+.home .eyebrow span + span {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid var(--rail);
+}
+.home .hero-focus {
+  margin-top: 0.6rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.home .intro,
+.home .summary,
+.home .school > p:not(.date),
+.home .skills-list dd {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+.home .intro + .intro {
+  margin-top: 0.62rem;
+}
+.home .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 1.2rem 0 1.7rem;
+}
+.home .text-link,
+.home .resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding-block: 0.35rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.home :is(.text-link, .resource-link, h3 a):hover {
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.home .hero-film {
+  display: block;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  padding: clamp(1rem, 2.1vw, 1.75rem);
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+}
+.home .film-stage {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(0.8rem, 2.4vw, 2.25rem) clamp(0.1rem, 2.2vw, 2rem) clamp(1rem, 2.8vw, 2.5rem);
+}
+.home .stage-grid {
+  position: absolute;
+  z-index: -1;
+  inset: -0.65rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home .film-frame {
+  position: relative;
+  overflow: hidden;
+  max-width: 37rem;
+  margin-inline: auto;
+  border-radius: 0.875rem;
+}
+.home .film-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.home .film-shade {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(5 7 10 / 0.4));
+  pointer-events: none;
+}
+.home .film-control {
+  --glass-tint: #151820;
+  position: absolute;
+  right: clamp(0.4rem, 1.1vw, 0.95rem);
+  bottom: clamp(0.4rem, 1.1vw, 0.95rem);
+  display: flex;
+}
+.home .film-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home .film-caption strong {
+  font-family: var(--display-font);
+  font-weight: var(--display-weight);
+  font-size: 1.18rem;
+  line-height: 1.35;
+}
+.home .round-arrow {
+  display: grid;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--foreground) / 0.035);
+  font-size: 1.05rem;
+}
+.home .projects {
+  margin-top: 2.4rem;
+}
+.home .section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+.home .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.home .project-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.65rem;
+  background: hsl(var(--muted));
+}
+.home .project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(1rem, 1.7vw, 1.5rem);
+}
+.home .project-body h3,
+.home .detail-section h3 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.home .project-body .summary,
+.home .card-result {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.home .date {
+  font-variant-numeric: tabular-nums;
+}
+.home .card-result summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 0.2rem;
+  font-weight: 550;
+}
+.home .card-result p {
+  margin-top: 0.45rem;
+  color: hsl(var(--muted-foreground));
+}
+.home #projects-title {
+  display: flow-root;
+  margin-top: 2.4rem;
+  scroll-margin-top: 5.5rem;
+}
+.home #projects-title > .projects:first-child {
+  margin-top: 0;
+}
+.home .project-grid > :only-child {
+  grid-column: 1 / -1;
+}
+.home .project-image {
+  position: relative;
+  display: block;
+  margin: 0.55rem 0.55rem 0;
+  border-radius: 1.12rem;
+  overflow: hidden;
+  background: hsl(var(--muted));
+}
+.home .project-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.home .project-image[href$='#wla-g1-deployment-films'] img {
+  object-position: center top;
+}
+.home .film-strip {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  padding: 1.45rem 0.72rem 0.55rem;
+  background: linear-gradient(transparent, rgb(6 8 12 / 0.56) 1.45rem, rgb(6 8 12 / 0.7));
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.home .film-strip strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.home .play-mark {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.74em;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+.home .resource-link {
+  color: hsl(var(--foreground));
+}
+.home :is(.paper-status, .media-note) {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+.home .supplemental {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rail);
+}
+.home .supplemental .project-card {
+  display: grid;
+  align-items: center;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rail);
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.home .supplemental .project-card.has-film {
+  grid-template-columns: minmax(9.5rem, 29%) minmax(0, 1fr);
+  gap: 1.15rem;
+}
+.home .supplemental .project-image {
+  margin: 0;
+  border-radius: 0.75rem;
+}
+.home .supplemental .project-body {
+  padding: 0;
+  gap: 0.4rem;
+}
+.home .detail-section {
+  padding-top: 1.6rem;
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--rail);
+}
+.home .detail-section h2 {
+  margin-bottom: 1.1rem;
+}
+.home .school {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+.home .school > p:not(.date) {
+  grid-column: 1 / -1;
+}
+.home .school + .school,
+.home .papers li + li,
+.home .detail-section .text-link {
+  margin-top: 0.85rem;
+}
+.home .papers {
+  padding: 0;
+  margin-top: 0.6rem;
+  list-style: none;
+}
+.home .papers .paper-status {
+  display: block;
+  margin-top: 0.15rem;
+}
+.home .papers a:hover {
+  text-decoration: underline;
+}
+.home #skills-title {
+  margin-top: 1.4rem;
+}
+.home .skills-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.7rem 0 0;
+}
+.home .skills-list dt {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.home .skills-list dd {
+  margin: 0.15rem 0 0;
+}
+@media (max-width: 620px) {
+  .home .project-grid,
+  .home .school,
+  .home .supplemental .project-card.has-film {
+    grid-template-columns: 1fr;
+  }
+  .home .hero-film {
+    padding: 0.9rem;
+    border-radius: 1.5rem;
+  }
+  .home .film-frame {
+    overflow: visible;
+  }
+  .home .film-frame img {
+    border-radius: inherit;
+  }
+  .home .film-shade {
+    display: none;
+  }
+  .home .film-control {
+    --glass-tint: hsl(var(--card));
+    position: static;
+    justify-content: center;
+    margin-top: 0.85rem;
+  }
+  .home .film-caption strong {
+    font-size: 1.06rem;
+  }
+  .home .round-arrow {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .home .actions {
+    gap: 0.45rem 0.75rem;
+  }
+  .home .eyebrow {
+    gap: 0.05rem 0.5rem;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home .film-strip {
+    background: #191b20;
+  }
+}
+@media (forced-colors: active) {
+  .home .play-mark {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
+  .home .film-strip {
+    color: CanvasText;
+    background: Canvas;
+  }
+}

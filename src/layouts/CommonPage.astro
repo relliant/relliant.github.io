@@ -1,22 +1,32 @@
 ---
 import type { MarkdownHeading } from 'astro'
 
-import { TOC } from 'astro-pure/components/pages'
 import PageLayout from '@/layouts/ContentLayout.astro'
+import ReadingTOC from '@/components/reading/ReadingTOC.astro'
 import { Comment, PageInfo } from '@/components/waline'
 
 interface Props {
   title: string
+  description?: string
   headings?: MarkdownHeading[]
   view?: boolean
   comment?: boolean
+  lang?: 'en' | 'zh'
 }
 
-const { title, headings, view, comment: enableComment, ...props } = Astro.props
+const {
+  title,
+  description,
+  headings,
+  view,
+  comment: enableComment,
+  lang = 'en',
+  ...props
+} = Astro.props
 ---
 
-<PageLayout meta={{ title }} {...props}>
-  {headings?.length && <TOC headings={headings} slot='sidebar' />}
+<PageLayout meta={{ title, description }} {lang} {headings} {...props}>
+  {headings?.length && <ReadingTOC {headings} {lang} slot='sidebar' />}
 
   <Fragment slot='header'>
     <h1 class='text-2xl font-medium sm:mb-2 sm:text-3xl'>{title}</h1>

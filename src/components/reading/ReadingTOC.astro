@@ -1,0 +1,80 @@
+---
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  headings: MarkdownHeading[]
+  lang?: 'en' | 'zh'
+}
+const { headings, lang = 'en' } = Astro.props
+---
+
+<nav class='reading-toc' aria-label={lang === 'zh' ? '本页目录' : 'On this page'}>
+  <h2>{lang === 'zh' ? '本页目录' : 'On this page'}</h2>
+  <ul>
+    {
+      headings.map((heading) => (
+        <li style={`--heading-depth: ${Math.max(0, heading.depth - 2)}`}>
+          <a href={`#${heading.slug}`}>{heading.text}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const toc = document.querySelector<HTMLElement>('.reading-toc')
+  const content = document.querySelector('.reading-content')
+  if (toc && content) {
+    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+    const sections = links.flatMap((link) => {
+      try {
+        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)))
+        return heading && content.contains(heading) ? [{ link, heading }] : []
+      } catch {
+        return []
+      }
+    })
+    let pending = false
+    const update = () => {
+      pending = false
+      if (!sections.length) return
+      const line = parseFloat(getComputedStyle(sections[0].heading).scrollMarginTop) + 2
+      const atEnd =
+        (window.scrollY > 0 || !!location.hash) &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      let current: (typeof sections)[number] | undefined
+      for (const section of sections) {
+        const rect = section.heading.getBoundingClientRect()
+        if (rect.width === 0 && rect.height === 0) continue
+        if (atEnd) {
+          if (rect.top >= window.innerHeight) break
+          current = section
+          // A heading near the end can never reach its usual scroll margin.
+          if (section.link.hash === location.hash && rect.top >= line - 3) break
+        } else if (rect.top <= line) current = section
+        else {
+          if (!current && rect.top < window.innerHeight) current = section
+          break
+        }
+      }
+      for (const { link } of sections) {
+        if (link === current?.link) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      }
+    }
+    const schedule = () => {
+      if (!pending) {
+        pending = true
+        requestAnimationFrame(update)
+      }
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    window.addEventListener('hashchange', schedule)
+    window.addEventListener('popstate', schedule)
+    window.addEventListener('load', schedule)
+    document.fonts?.ready.then(schedule)
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(content)
+    schedule()
+  }
+</script>

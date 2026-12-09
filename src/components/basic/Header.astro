@@ -28,7 +28,9 @@ const languageMap: Record<string, string> = {
   '/zh/docs': '/docs',
   '/zh/about': '/about'
 }
-const languageHref = languageMap[currentPath.replace(/\/$/, '') || '/'] || (isZh ? '/' : '/zh')
+const pagePath = currentPath.replace(/\/$/, '') || '/'
+const translatedPath = languageMap[pagePath]
+const languageHref = translatedPath || (isZh ? '/' : '/zh')
 const languageTitle = isZh ? 'EN' : '中文'
 ---
 
@@ -39,32 +41,43 @@ const languageTitle = isZh ? 'EN' : '中文'
     class='z-30 text-xl font-medium group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
     style='transition:margin-inline 0.3s'
     href={isZh ? '/zh' : '/'}
-    aria-label={isZh ? '罗思雨 · 首页' : `${config.author} · Home`}>{isZh ? '罗思雨' : config.author}</a
+    aria-label={isZh ? '罗思雨 · 首页' : `${config.author} · Home`}
+    >{isZh ? '罗思雨' : config.author}</a
   >
 
-  <div class='flex items-center gap-x-2'>
+  <div class='header-content flex items-center gap-x-2'>
     {/* Menu links */}
     <div
       id='headerExpandContent'
       class='end-0 start-0 top-12 grid border border-transparent group-[.not-top]:rounded-xl group-[.expanded]:opacity-100 dark:group-[.expanded.not-top]:bg-muted max-sm:absolute max-sm:opacity-0 max-sm:group-[.not-top]:border-border max-sm:group-[.expanded.not-top]:bg-background max-sm:group-[.not-top]:px-4 max-sm:group-[.not-top]:py-2 sm:grid-rows-1'
     >
-      <div class='flex flex-col items-center justify-center overflow-hidden sm:flex-row'>
-        {
-          menu.map((item) => (
-            <a
-              href={item.link}
-              class='w-full flex-none grow py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
-              aria-current={currentPath.replace(/\/$/, '') === item.link ? 'page' : undefined}
-              data-astro-prefetch
-            >
-              {item.title}
-            </a>
-          ))
-        }
-        <div class='flex w-full grow flex-row justify-end gap-x-3 sm:w-fit sm:gap-x-5'>
+      <div
+        class='menu-layout flex flex-col items-center justify-center overflow-hidden sm:flex-row'
+      >
+        <nav
+          class='menu-links flex w-full flex-col sm:w-auto sm:flex-row'
+          aria-label={isZh ? '主导航' : 'Main navigation'}
+        >
+          {
+            menu.map((item) => (
+              <a
+                href={item.link}
+                class='w-full flex-none grow py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
+                aria-current={currentPath.replace(/\/$/, '') === item.link ? 'page' : undefined}
+                data-astro-prefetch
+              >
+                {item.title}
+              </a>
+            ))
+          }
+        </nav>
+        <div class='menu-tools flex w-full grow flex-row justify-end gap-x-3 sm:w-fit sm:gap-x-5'>
           <a
             class='px-1 py-2 text-right font-medium transition-none hover:text-primary sm:px-2'
             href={languageHref}
+            data-translate-anchor={translatedPath && !pagePath.endsWith('/projects')
+              ? ''
+              : undefined}
             aria-label='Switch language'
           >
             {languageTitle}
@@ -78,7 +91,10 @@ const languageTitle = isZh ? 'EN' : '中文'
     </div>
 
     {/* buttons */}
-    <div class='z-30 flex gap-x-4 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
+    <div
+      class='header-controls z-30 flex gap-x-4 group-[.not-top]:gap-x-2'
+      style='transition:gap 0.3s'
+    >
       <button
         id='toggleDarkMode'
         class='group/dark box-content size-5 rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
@@ -113,6 +129,15 @@ const languageTitle = isZh ? 'EN' : '中文'
 
   class HeaderComponent extends HTMLElement {
     connectedCallback() {
+      const translation = this.querySelector<HTMLAnchorElement>('[data-translate-anchor]')
+      if (translation) {
+        const updateAnchor = () => {
+          translation.hash = location.hash
+        }
+        updateAnchor()
+        window.addEventListener('hashchange', updateAnchor)
+      }
+
       // Header
       let preScrollY = window.scrollY
       this.classList.toggle('not-top', preScrollY > 20)
@@ -189,7 +214,9 @@ const languageTitle = isZh ? 'EN' : '中文'
   }
 
   /* header menu */
-  header-component a[aria-current='page'] { color: hsl(var(--primary)); }
+  header-component a[aria-current='page'] {
+    color: hsl(var(--primary));
+  }
   @media (max-width: 639px) {
     #headerExpandContent {
       visibility: hidden;

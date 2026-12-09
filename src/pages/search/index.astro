@@ -1,33 +1,57 @@
 ---
 import { PFSearch } from 'astro-pure/components/pages'
-import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import PageSection from '@/components/pages/PageSection.astro'
 import { integ } from '@/site-config'
 
-const meta = {
-  description: 'Search relative posts of the whole blog',
-  title: 'Search'
-}
+const meta = { title: 'Search', description: 'Search this site' }
 ---
 
 <PageLayout {meta}>
-  <Button title='Back' href='/blog' variant='back' />
-  <main class='mt-6 lg:mt-10'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>Search</h1>
-    </div>
-
-    <div id='content' class='animate'>
-      {
-        integ.pagefind ? (
-          <>
-            <p>Enter a search term or phrase to search the blog.</p>
-            <PFSearch />
-          </>
-        ) : (
-          <p>Pagefind is disabled.</p>
-        )
-      }
-    </div>
-  </main>
+  <PageSection title='Search' backHref='/blog' backLabel='Back to blog'>
+    {integ.pagefind ? <PFSearch /> : <p>Pagefind is disabled.</p>}
+  </PageSection>
 </PageLayout>
+
+<style is:global>
+  .site-section #site-search {
+    --pagefind-ui-font: var(--body-font);
+    --pagefind-ui-text: hsl(var(--foreground));
+    --pagefind-ui-background: hsl(var(--card));
+    --pagefind-ui-border: hsl(var(--border));
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 1.25rem;
+    --pagefind-ui-primary: hsl(var(--foreground));
+  }
+  .site-section site-search .form {
+    margin: 0;
+  }
+  #site-search .pagefind-ui__search-input {
+    border-radius: 999px;
+    font-weight: 450;
+  }
+  #site-search .pagefind-ui__search-clear {
+    border-radius: 999px;
+  }
+  #site-search .pagefind-ui__search-input:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  #site-search .pagefind-ui__result {
+    padding: 1.25rem;
+    border: 0;
+    margin-bottom: 0.65rem;
+    border-radius: 1.3rem;
+    background: hsl(var(--muted));
+  }
+  #site-search .pagefind-ui__result-link {
+    line-height: 1.35;
+  }
+  #site-search .pagefind-ui__result mark {
+    padding-inline: 0.12em;
+    border-radius: 0.2em;
+    background: hsl(var(--primary) / 0.18);
+    color: hsl(var(--foreground));
+    font-weight: 600;
+  }
+</style>

@@ -5,10 +5,10 @@ import BaseHead from '@/components/BaseHead.astro'
 import Header from '@/components/basic/Header.astro'
 import config from '@/site-config'
 
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseLayout /> component.
 import '@/assets/styles/global.css'
 import '@/assets/styles/app.css'
+import '@/assets/styles/portfolio.css'
+import '@/assets/styles/glass-controls.css'
 
 interface Props {
   meta: SiteMeta
@@ -32,7 +32,7 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : config.locale.lang
     <ThemeProvider />
   </head>
 
-  <body class='flex justify-center bg-background text-foreground' {...props}>
+  <body class='portfolio-page flex justify-center bg-background text-foreground' {...props}>
     {
       highlightColor && (
         <div
@@ -42,10 +42,7 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : config.locale.lang
         />
       )
     }
-    <div
-      id='main-container'
-      class='w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
-    >
+    <div id='main-container' class='min-h-[100dvh] flex flex-col justify-between'>
       <Header lang={lang} currentPath={Astro.url.pathname} />
       <div class='flex-1 w-full'>
         <slot />
@@ -68,28 +65,6 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : config.locale.lang
           --highlightColor,
           hsl(var(--primary) / var(--un-text-opacity))
         ) !important;
-      }
-
-      /* Extend safe area for some special screens
-       * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env
-       * https://webkit.org/blog/7929/designing-websites-for-iphone-x/
-       */
-      #main-container {
-        padding-top: env(safe-area-inset-top);
-        padding-left: calc(1rem + env(safe-area-inset-left));
-        padding-right: calc(1rem + env(safe-area-inset-right));
-      }
-      @media (min-width: 640px) {
-        #main-container {
-          padding-left: calc(1.75rem + env(safe-area-inset-left));
-          padding-right: calc(1.75rem + env(safe-area-inset-right));
-        }
-      }
-      @media (min-width: 1024px) {
-        #main-container {
-          padding-left: calc(2.5rem + env(safe-area-inset-left));
-          padding-right: calc(2.5rem + env(safe-area-inset-right));
-        }
       }
     </style>
   </body>

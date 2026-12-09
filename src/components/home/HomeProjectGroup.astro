@@ -1,0 +1,88 @@
+---
+import type { PortfolioGroup, PortfolioLanguage } from '../../portfolio-types'
+import { getProjectFilms, noPublicDemo } from '../../project-films'
+
+interface Props {
+  group: PortfolioGroup
+  lang: PortfolioLanguage
+  projectHref: string
+}
+const { group, lang, projectHref } = Astro.props
+const isZh = lang === 'zh'
+---
+
+<section class='projects' aria-labelledby={group.id}>
+  <div class='section-heading'>
+    <h2 id={group.id}>{group.label}</h2>
+    <a class='text-link' href={`${projectHref}#${group.id}`}>
+      {isZh ? '查看详情' : 'View details'}
+      <span aria-hidden='true'>→</span>
+    </a>
+  </div>
+  {
+    group.organization && (
+      <p class='organization'>
+        {group.organization} <span class='date'>{group.period}</span>
+      </p>
+    )
+  }
+  <div class:list={['project-grid', { supplemental: group.supplementary }]}>
+    {
+      group.items.map((project) => {
+        const filmProjectId = project.featuredFilmProjectId ?? project.id
+        const films = getProjectFilms(filmProjectId, lang)
+        const firstFilm = films[0]
+        const demo = project.links.find((link) => link.kind === 'demo')
+        const resource = demo ?? project.links[0]
+        const filmLabel = isZh
+          ? `观看 ${films.length} 段录像`
+          : `Watch ${films.length} ${films.length === 1 ? 'video' : 'videos'}`
+        return (
+          <article class:list={['project-card', { 'has-film': firstFilm }]}>
+            {firstFilm && (
+              <a
+                class='project-image'
+                href={`${projectHref}#${filmProjectId}-films`}
+                aria-label={`${project.title} — ${filmLabel}`}
+              >
+                <img src={firstFilm.poster} alt='' loading='lazy' />
+                <span class='film-strip'>
+                  <strong>
+                    <i class='play-mark' aria-hidden='true' />
+                    {filmLabel}
+                  </strong>
+                  <span class='film-title'>{firstFilm.title}</span>
+                </span>
+              </a>
+            )}
+            <div class='project-body'>
+              {project.date && <p class='date'>{project.date}</p>}
+              <h3>
+                <a href={`${projectHref}#${project.id}`}>{project.title}</a>
+              </h3>
+              <p class='summary'>{project.summary}</p>
+              {!group.supplementary && project.result && (
+                <details class='card-result'>
+                  <summary>{isZh ? '结果' : 'Results'}</summary>
+                  <p>{project.result}</p>
+                </details>
+              )}
+              {resource && (
+                <a
+                  class='resource-link'
+                  href={
+                    resource.href.startsWith('#') ? `${projectHref}${resource.href}` : resource.href
+                  }
+                >
+                  {resource.label}{' '}
+                  <span aria-hidden='true'>{resource.href.startsWith('#') ? '→' : '↗'}</span>
+                </a>
+              )}
+              {!firstFilm && !demo && <small class='media-note'>{noPublicDemo[lang]}</small>}
+            </div>
+          </article>
+        )
+      })
+    }
+  </div>
+</section>

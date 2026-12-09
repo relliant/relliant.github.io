@@ -1,64 +1,119 @@
 ---
-import { getProjectFilms } from '../../project-films'
+import type { PortfolioLanguage, PortfolioProject } from '../../portfolio-types'
+import { noPublicDemo, type getProjectFilms } from '../../project-films'
 
 interface Props {
-  projectId: string
-  lang: 'en' | 'zh'
+  project: PortfolioProject
+  lang: PortfolioLanguage
+  films: ReturnType<typeof getProjectFilms>
 }
 
-const { projectId, lang } = Astro.props
-const films = getProjectFilms(projectId, lang)
+const { project, lang, films } = Astro.props
+const projectId = project.id
 const isZh = lang === 'zh'
 ---
 
 {
-  films.length > 0 && (
-    <div class='films' role='group' aria-label={isZh ? '项目录像' : 'Project films'}>
-      {films.map((film, index) => (
-        <figure>
-          <video
-            controls
-            playsinline
-            preload='none'
-            poster={film.poster}
-            aria-labelledby={`${projectId}-film-${index}`}
-            aria-describedby={`${projectId}-caption-${index}`}
-          >
-            <source src={film.src} type='video/mp4' />
-            <a href={film.src}>{isZh ? '打开 MP4 视频' : 'Open the MP4 video'}</a>
-          </video>
-          <figcaption>
-            <strong id={`${projectId}-film-${index}`}>{film.title}</strong>
-            <span id={`${projectId}-caption-${index}`}>{film.caption}</span>
-          </figcaption>
-        </figure>
-      ))}
+  films.length > 0 ? (
+    <div
+      class='film-section'
+      id={`${projectId}-films`}
+      tabindex='-1'
+      role='group'
+      aria-labelledby={`${projectId}-films-title`}
+    >
+      <div class='film-heading'>
+        <h4 id={`${projectId}-films-title`}>{isZh ? '项目录像' : 'Project videos'}</h4>
+        <a href={`#${projectId}`}>
+          {isZh ? '项目说明' : 'Project description'} <span aria-hidden='true'>↑</span>
+        </a>
+      </div>
+      <div class='films'>
+        {films.map((film, index) => (
+          <figure>
+            <video
+              controls
+              playsinline
+              preload='none'
+              poster={film.poster}
+              aria-labelledby={`${projectId}-film-${index}`}
+              aria-describedby={`${projectId}-caption-${index}`}
+            >
+              <source src={film.src} type='video/mp4' />
+              <a href={film.src}>{isZh ? '打开 MP4 视频' : 'Open the MP4 video'}</a>
+            </video>
+            <figcaption>
+              <strong id={`${projectId}-film-${index}`}>{film.title}</strong>
+              <span id={`${projectId}-caption-${index}`}>{film.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
+  ) : (
+    !project.links.some((link) => link.kind === 'demo') && (
+      <p class='media-note'>{noPublicDemo[lang]}</p>
+    )
   )
 }
 
 <style>
+  .film-section {
+    margin-top: 1.5rem;
+    padding: clamp(0.85rem, 1.8vw, 1.5rem);
+    background: hsl(var(--muted));
+    border-radius: 1.65rem;
+  }
+  .film-section,
+  .film-section [id] {
+    scroll-margin-top: var(--anchor-space);
+  }
+  .film-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.95rem;
+  }
+  .film-heading h4 {
+    margin: 0;
+    font-family: var(--display-font);
+    font-weight: var(--display-weight);
+    font-size: 1.18rem;
+    line-height: 1.35;
+  }
+  .film-heading a,
+  .media-note {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.88rem;
+  }
+  .film-heading a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .media-note {
+    margin-top: 1.1rem;
+  }
   .films {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 1.5rem 1.25rem;
-    margin-top: 1.65rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.35rem 1rem;
   }
   figure {
     margin: 0;
     min-width: 0;
   }
-  figure:only-child {
-    max-width: 46rem;
+  figure:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
   }
   video {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: contain;
-    border-radius: 0.6rem;
-    background: #111719;
-    border: 1px solid hsl(var(--border));
+    border-radius: 0.9rem;
+    background: #101114;
   }
   video:focus-visible {
     outline: 3px solid hsl(var(--primary));

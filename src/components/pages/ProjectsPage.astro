@@ -1,267 +1,343 @@
 ---
-import { Button } from 'astro-pure/user'
+import { GlassLink } from '@/components/portfolio/GlassActions'
 
-import { atomLinks } from '../../atom-links'
-import { getPublicProjects, tienkungMoveIt } from '../../public-projects'
+import type { PortfolioLanguage } from '../../portfolio-types'
+import { getProjectFilms } from '../../project-films'
+import { getProjectGroups } from '../../resume-projects'
 import ProjectFilms from '../projects/ProjectFilms.astro'
-
-type Lang = 'en' | 'zh'
+import ProjectIndex from '../projects/ProjectIndex.astro'
 
 interface Props {
-  lang?: Lang
+  lang?: PortfolioLanguage
 }
-
 const { lang = 'en' } = Astro.props
 const isZh = lang === 'zh'
-
-const copy = {
-  en: {
-    back: 'Back',
-    title: 'Projects',
-    projects: [
-      {
-        id: 'deployment-of-a-full-body-motion-control-algorithm-for-humanoid-robots',
-        title: 'Deployment of a whole-body Control Algorithm for Humanoid Robots',
-        date: 'Apr 10, 2026 - May 07, 2026',
-        items: [
-          'Motion retargeting: Performed secondary development based on the open-source GMR toolkit, completed kinematic adaptation for Walker Tienkung (1.73m, 65kg, 30-DoF), and successfully converted human motion capture data in npz, bvh, and fbx formats into executable pkl joint trajectories for the robot.',
-          'Reinforcement learning training: Built a distributed parallel simulation environment with Isaac Lab/Gym and trained policies with PPO and AMP. Iteratively optimized reward design based on reward curve analysis, and validated Sim2Sim policy transfer in a high-fidelity MuJoCo environment.',
-          'Real-robot deployment (Sim2Real): To address dynamics gaps on hardware, applied domain randomization and delayed-signal enhancement for improved robustness, and ultimately achieved zero-shot trajectory tracking and stable walking on the Walker Tienkung robot.',
-          'Paper writing: Based on this project, summarized the research outcomes and prepared the paper ATOM: A Training Framework for Humanoid Behavior Foundation Models with Imperfect Data, currently submitted to NeurIPS 2026 (under review).'
-        ],
-        link: { title: 'ROS 2 deployment code', href: atomLinks.deployment }
-      },
-      {
-        id: 'humanoid-robot-music-conductor',
-        title: 'Humanoid Robot Music Conductor',
-        date: 'May 10, 2026 - May 21, 2026',
-        items: [
-          'Motion retargeting and denoising: Used GVHMR to extract human poses from symphony conducting videos. For temporal noise in dual-arm trajectories, applied filtering for smoothing, then remapped motion to humanoid joint space via inverse kinematics.',
-          'Upper-body control model training: Built a parallel simulation environment in Isaac Lab and trained a stable upper-body control policy with reinforcement learning, enabling stable walking together with simple and reliable upper-limb motions.',
-          'Control system deployment: Designed a fused architecture for dual-arm control and lower-body balance, and fed smoothed target joint angles into the low-level PD controller at 50Hz, achieving high-fidelity, jitter-free conducting motions on real hardware.'
-        ],
-        link: {
-          title: 'Motion retargeting code',
-          href: 'https://github.com/relliant/WBC-data-processing'
-        }
-      },
-      {
-        id: 'yolov8-and-moveit2-based-object-pick-and-place',
-        title: 'YOLOv8 and MoveIt 2 based Object Pick-and-Place',
-        date: 'Oct 16, 2025 - Dec 29, 2025',
-        items: [
-          'Project overview: Built a full object pick-and-place pipeline for a humanoid robot in Isaac Sim, using YOLOv8 for object detection and MoveIt 2 for dual-arm motion planning. The system completed grasping through inverse kinematics in simulation and was finally deployed on real hardware to grasp specified objects.',
-          'High-fidelity simulation platform: Created a realistic Isaac Sim environment, configured USD assets, and provided the base simulation platform for algorithm validation. Implemented ROS2 SDK interfaces consistent with the real robot and used ZMQ to bridge ROS and Isaac Sim communication.',
-          'VLM deployment and object recognition: Deployed a VLM on the robot body so the robot could identify target objects, and used camera calibration to perform accurate TF transformations from perception results to the target grasp pose.',
-          'MoveIt 2 configuration and IK solving: Configured MoveIt 2 for the humanoid robot dual arms, enabling the robot to receive Cartesian-space grasp targets, convert them into joint-space commands through inverse kinematics, and execute correct grasping motions through ROS interfaces.'
-        ],
-        link: { title: tienkungMoveIt.en, href: tienkungMoveIt.href }
-      },
-      {
-        id: 'simulation-and-control-of-the-tiago-mobile-manipulator-in-gazebo',
-        title: 'Simulation and Control of the TIAGo Mobile Manipulator in Gazebo',
-        date: 'May 16, 2025 - May 29, 2025',
-        items: [
-          'Mobile manipulation planning: Implemented a full pick-and-place pipeline for the TIAGo mobile manipulator in Gazebo using ROS and MoveIt!.',
-          'Motion planning and arm control: Configured the OMPL planner library (RRT and RRT*) for joint-space path planning and designed a custom time-parameterization method to smooth trajectory velocity.',
-          'Autonomous navigation and obstacle avoidance: Built a navigation stack with Gmapping and Move Base, and combined it with ArUco pose feedback to achieve precise end-effector alignment and placement.'
-        ]
-      }
-    ]
-  },
-  zh: {
-    back: '返回',
-    title: '项目经历',
-    projects: [
-      {
-        id: 'deployment-of-a-full-body-motion-control-algorithm-for-humanoid-robots',
-        title: '人形机器人全身控制算法部署',
-        date: '2026 年 4 月 10 日 - 2026 年 5 月 7 日',
-        items: [
-          '动作重定向：基于开源 GMR 工具包进行二次开发，完成 Walker Tienkung（1.73m、65kg、30 自由度）的运动学适配，并将 npz、bvh、fbx 格式的人体动作捕捉数据转换为机器人可执行的 pkl 关节轨迹。',
-          '强化学习训练：基于 Isaac Lab/Gym 搭建分布式并行仿真环境，使用 PPO 和 AMP 训练控制策略；结合 reward 曲线分析迭代优化奖励设计，并在高保真 MuJoCo 环境中完成 Sim2Sim 策略迁移验证。',
-          '真机部署（Sim2Real）：针对真机动力学差异，加入域随机化与延迟信号增强以提升鲁棒性，最终在 Walker Tienkung 机器人上实现零样本轨迹跟踪与稳定行走。',
-          '论文撰写：基于该项目总结研究成果并撰写论文 ATOM: A Training Framework for Humanoid Behavior Foundation Models with Imperfect Data，目前投稿 NeurIPS 2026（审稿中）。'
-        ],
-        link: { title: 'ROS 2 部署代码', href: atomLinks.deployment }
-      },
-      {
-        id: 'humanoid-robot-music-conductor',
-        title: '人形机器人音乐指挥',
-        date: '2026 年 5 月 10 日 - 2026 年 5 月 21 日',
-        items: [
-          '动作重定向与降噪：使用 GVHMR 从交响乐指挥视频中提取人体姿态；针对双臂轨迹的时间噪声进行滤波平滑，并通过逆运动学将动作重映射到人形机器人关节空间。',
-          '上半身控制模型训练：在 Isaac Lab 中搭建并行仿真环境，使用强化学习训练稳定的上半身控制策略，使机器人能够在保持稳定行走的同时执行简洁可靠的上肢动作。',
-          '控制系统部署：设计双臂控制与下肢平衡融合架构，并以 50Hz 将平滑后的目标关节角输入底层 PD 控制器，在真机上实现高保真、低抖动的指挥动作。'
-        ],
-        link: { title: '动作重定向代码', href: 'https://github.com/relliant/WBC-data-processing' }
-      },
-      {
-        id: 'yolov8-and-moveit2-based-object-pick-and-place',
-        title: '基于 YOLOv8 和 MoveIt 2 的物体抓取与放置',
-        date: '2025 年 10 月 16 日 - 2025 年 12 月 29 日',
-        items: [
-          '项目概述：基于 YOLOv8 实现物体识别，并为人形机器人双臂配置 MoveIt 2，在 Isaac Sim 仿真平台中通过逆运动学实现抓取放置全流程，最终在真机上完成指定物品抓取。',
-          '高保真仿真平台搭建：基于 Isaac Sim 搭建高保真仿真环境并配置 USD 资产，为团队算法验证提供基础仿真平台；同时在 Isaac Sim 中搭建与真机一致的 ROS2 SDK 接口，并通过 ZMQ 实现 ROS 到 Isaac Sim 的通信。',
-          'VLM 模型部署与物体识别：在机器人本体上部署 VLM，使机器人能够识别指定物品，并通过相机标定完成准确的 TF 转换，得到目标抓取位置。',
-          'MoveIt 2 配置与 IK 解算：为人形机器人双臂配置 MoveIt 2，使机器人能够接收笛卡尔空间目标抓取位姿，通过逆运动学转换为关节空间命令，并经由 ROS 接口执行正确抓取动作。'
-        ],
-        link: { title: tienkungMoveIt.zh, href: tienkungMoveIt.href }
-      },
-      {
-        id: 'simulation-and-control-of-the-tiago-mobile-manipulator-in-gazebo',
-        title: 'TIAGo 移动机械臂在 Gazebo 中的仿真与控制',
-        date: '2025 年 5 月 16 日 - 2025 年 5 月 29 日',
-        items: [
-          '移动操作规划：基于 ROS 和 MoveIt! 在 Gazebo 中实现 TIAGo 移动机械臂完整抓取放置流程。',
-          '运动规划与机械臂控制：配置 OMPL 规划库（RRT 和 RRT*）进行关节空间路径规划，并设计自定义时间参数化方法以平滑轨迹速度。',
-          '自主导航与避障：搭建包含 Gmapping 和 Move Base 的导航栈，并结合 ArUco 位姿反馈实现末端执行器精准对齐与放置。'
-        ]
-      }
-    ]
-  }
-}
-
-const t = copy[lang]
-const backHref = isZh ? '/zh/' : '/'
-const publicProjects = getPublicProjects(lang)
-const indexTitle = isZh ? '跳转到项目' : 'Jump to a project'
+const indexTitle = isZh ? '项目索引' : 'Project index'
+const filmsTitle = isZh ? '项目录像' : 'Project videos'
+const groups = getProjectGroups(lang).map((group) => ({
+  ...group,
+  items: group.items.map((project) => ({ ...project, films: getProjectFilms(project.id, lang) }))
+}))
+const projects = groups.flatMap((group) => group.items)
+const additionalCount = groups
+  .filter((group) => group.supplementary)
+  .reduce((count, group) => count + group.items.length, 0)
+const resumeCount = projects.length - additionalCount
+const galleries = projects.filter((project) => project.films.length > 0)
+const filmCount = galleries.reduce((count, project) => count + project.films.length, 0)
+const watchLabel = (count: number) =>
+  isZh ? `观看 ${count} 段录像` : `Watch ${count} ${count === 1 ? 'video' : 'videos'}`
 ---
 
-<main class='portfolio' id='content'>
-  <header id='content-header'>
-    <Button title={t.back} href={backHref} variant='back' />
-    <h1>{t.title}</h1>
-    <details class='project-index'>
+<div class='portfolio-layout project-details-layout'>
+  <ProjectIndex {groups} label={indexTitle} />
+  <main class='portfolio-content project-details' id='content'>
+    <header class='projects-header' id='content-header'>
+      <div>
+        <h1>{isZh ? '项目' : 'Projects'}</h1>
+        <p class='project-counts'>
+          {
+            isZh
+              ? `${resumeCount} 个简历项目 · ${additionalCount} 项补充作品 · ${filmCount} 段录像`
+              : `${resumeCount} résumé projects · ${additionalCount} additional projects and demos · ${filmCount} videos`
+          }
+        </p>
+      </div>
+      <GlassLink
+        client:visible
+        icon='back'
+        href={isZh ? '/zh/' : '/'}
+        label={isZh ? '返回首页' : 'Back to home'}
+      />
+    </header>
+    <details class='compact-index'>
       <summary>{indexTitle}</summary>
-      <nav aria-label={indexTitle}>
-        {publicProjects.map((project) => <a href={`#${project.id}`}>{project.title}</a>)}
-        {t.projects.map((project) => <a href={`#${project.id}`}>{project.title}</a>)}
-      </nav>
+      <ProjectIndex {groups} label={indexTitle} compact />
     </details>
-  </header>
+    {
+      groups.map((group) => (
+        <section class='experience-group' aria-labelledby={group.id}>
+          <header class='group-heading'>
+            <h2 id={group.id} tabindex='-1'>
+              {group.label}
+            </h2>
+            {group.organization && (
+              <p class='organization'>
+                {group.organization} <span class='date'>{group.period}</span>
+              </p>
+            )}
+          </header>
+          {group.items.map((project) => {
+            const demos = project.links.filter((link) => link.kind === 'demo')
+            const resources = project.links.filter((link) => link.kind !== 'demo')
+            return (
+              <article class='entry' aria-labelledby={project.id}>
+                <h3 class='entry-title' id={project.id} tabindex='-1'>
+                  {project.title}
+                </h3>
+                {project.date && <p class='meta'>{project.date}</p>}
+                {project.background && (
+                  <div class='project-background'>
+                    <h4>{isZh ? '背景' : 'Background'}</h4>
+                    <p>{project.background}</p>
+                  </div>
+                )}
+                <div class='responsibility'>
+                  {!group.supplementary && <h4>{isZh ? '我的职责' : 'My role'}</h4>}
+                  <p class='lead'>{project.summary}</p>
+                </div>
+                {(project.films.length > 0 || demos.length > 0) && (
+                  <div class='entry-actions'>
+                    {project.films.length > 0 && (
+                      <GlassLink
+                        client:visible
+                        icon='play'
+                        href={`#${project.id}-films`}
+                        label={watchLabel(project.films.length)}
+                      />
+                    )}
+                    {demos.map((demo) => (
+                      <a class='demo-link' href={demo.href}>
+                        {demo.label}
+                        <span aria-hidden='true'> ↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+                <div class='technical-detail'>
+                  {!group.supplementary && <h4>{isZh ? '行动' : 'Actions'}</h4>}
+                  {project.detail.map((action) =>
+                    typeof action === 'string' ? (
+                      <p>{action}</p>
+                    ) : (
+                      <p>{[<strong>{action.label}</strong>, (isZh ? '：' : '. ') + action.text]}</p>
+                    )
+                  )}
+                </div>
+                {project.result && (
+                  <div class='result'>
+                    <h4>{isZh ? '结果' : 'Results'}</h4>
+                    <p>{project.result}</p>
+                  </div>
+                )}
+                {resources.length > 0 && (
+                  <ul class='resources' aria-label={isZh ? '项目资料' : 'Project resources'}>
+                    {resources.map((link) => (
+                      <li>
+                        <a href={link.href}>
+                          {link.label}
+                          <span aria-hidden='true'>{link.href.startsWith('#') ? ' →' : ' ↗'}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ProjectFilms {project} {lang} films={project.films} />
+              </article>
+            )
+          })}
+        </section>
+      ))
+    }
+  </main>
+  <nav class='page-contents video-index' aria-label={filmsTitle}>
+    <p>{filmsTitle}</p>
+    {
+      galleries.map((project) => (
+        <a
+          href={`#${project.id}-films`}
+          aria-label={`${project.title} · ${watchLabel(project.films.length)}`}
+        >
+          <>
+            <span>{project.title}</span>
+            <span aria-hidden='true' class='video-count'>
+              {project.films.length}
+            </span>
+          </>
+        </a>
+      ))
+    }
+  </nav>
+</div>
 
-  {
-    publicProjects.map((project) => (
-      <section class='entry' aria-labelledby={project.id}>
-        <h2 id={project.id}>{project.title}</h2>
-        <p class='lead'>{project.summary}</p>
-        {(Array.isArray(project.detail) ? project.detail : [project.detail]).map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-        <div class='resources'>
-          {project.links.map((link) => (
-            <Button title={link.label} href={link.href} variant='ahead' />
-          ))}
-        </div>
-        <ProjectFilms projectId={project.id} {lang} />
-      </section>
-    ))
-  }
+<script>
+  import { initProjectNavigation } from '../projects/project-navigation'
 
-  {
-    t.projects.map((project) => (
-      <section class='entry' aria-labelledby={project.id}>
-        <h2 id={project.id}>{project.title}</h2>
-        <p class='date'>{project.date}</p>
-        <ul>
-          {project.items.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        {'link' in project && project.link && (
-          <div class='resources'>
-            <Button
-              title={project.link.title}
-              href={project.link.href}
-              target='_blank'
-              variant='ahead'
-            />
-          </div>
-        )}
-        <ProjectFilms projectId={project.id} {lang} />
-      </section>
-    ))
-  }
-</main>
+  initProjectNavigation()
+</script>
 
 <style>
-  .portfolio {
-    max-width: 64rem;
-    margin: 0 auto;
-    padding: 0 0 4rem;
+  .project-details {
+    --anchor-space: 5.5rem;
   }
-  h1,
-  h2 {
-    color: hsl(var(--foreground));
-    font-weight: 650;
-    text-wrap: balance;
+  .project-details [id],
+  .project-details :global(.film-section),
+  .project-details :global(figcaption [id]) {
+    scroll-margin-block-start: var(--anchor-space);
   }
-  h1 {
-    margin: 1.15rem 0 1.5rem;
-    font-size: clamp(2.7rem, 5vw, 4.3rem);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-  }
-  h2 {
-    margin: 0;
-    font-size: clamp(1.45rem, 3vw, 2.15rem);
-    line-height: 1.22;
-    letter-spacing: -0.018em;
-    scroll-margin-top: 6rem;
-  }
-  .project-index {
-    margin-bottom: 1.75rem;
-  }
-  summary {
-    width: fit-content;
-    cursor: pointer;
-    font-weight: 600;
-    color: hsl(var(--primary));
-  }
-  nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 0.5rem 1.5rem;
-    margin: 1rem 0;
-  }
-  nav a {
-    text-underline-offset: 0.22em;
-    font-size: 0.93rem;
-  }
-  nav a:hover,
-  nav a:focus-visible {
-    text-decoration: underline;
-  }
-  .entry {
-    border-top: 1px solid hsl(var(--border));
-    padding: clamp(2rem, 5vw, 3.5rem) 0;
-  }
-  .entry > p,
-  .entry > ul {
-    max-width: 76ch;
-    margin: 0.8rem 0 0;
-    line-height: 1.7;
-    color: hsl(var(--muted-foreground));
-  }
-  .entry > .lead {
-    font-size: 1.08rem;
-    color: hsl(var(--foreground));
-  }
-  .entry > .date {
-    font-size: 0.86rem;
-  }
-  .entry > ul {
-    padding-inline-start: 1.2rem;
-    list-style: disc;
-  }
-  li + li {
-    margin-top: 0.55rem;
-  }
-  .resources {
+  .projects-header {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding-bottom: 1.6rem;
+  }
+  .projects-header h1 {
+    margin: 0;
+  }
+  .projects-header .project-counts,
+  .entry .meta {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.78rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  .projects-header .project-counts {
+    margin-top: 0.65rem;
+  }
+  .compact-index {
+    display: none;
+  }
+  .group-heading {
+    padding-block: 1.8rem 1rem;
+    border-top: 1px solid var(--rail);
+  }
+  .group-heading h2 {
+    font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+  }
+  .entry {
+    border-top: 1px solid var(--rail);
+    padding-block: clamp(1.4rem, 2.6vw, 2.15rem);
+  }
+  .entry-title {
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    line-height: 1.24;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .entry .meta {
+    margin-top: 0.6rem;
+  }
+  .entry h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: hsl(var(--foreground));
+  }
+  .project-background,
+  .responsibility {
+    margin-top: 1rem;
+  }
+  .entry .lead {
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+  .entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.2rem;
+    margin-top: 1.15rem;
+  }
+  .demo-link,
+  .resources a {
+    color: hsl(var(--foreground));
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--foreground) / 0.23);
+    text-underline-offset: 0.23em;
+    overflow-wrap: anywhere;
+  }
+  .demo-link {
+    padding-block: 0.4rem;
+  }
+  .demo-link:hover,
+  .resources a:hover {
+    text-decoration-color: currentColor;
+  }
+  .technical-detail,
+  .project-background p,
+  .result p {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.96rem;
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+  }
+  .technical-detail {
+    margin-top: 1.3rem;
+  }
+  .technical-detail p + p {
+    margin-top: 0.7rem;
+  }
+  .result {
+    margin-top: 1.25rem;
+    border-inline-start: 2px solid hsl(var(--foreground) / 0.22);
+    padding-inline-start: 1rem;
+  }
+  .technical-detail strong {
+    color: hsl(var(--foreground));
+    font-weight: 600;
+  }
+  .result p {
+    margin-top: 0.25rem;
+  }
+  .entry .resources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.25rem;
+    padding: 0;
+    margin-top: 1.15rem;
+    list-style: none;
+  }
+  .resources a {
+    display: inline-block;
+    padding-block: 0.22rem;
+  }
+  .video-index a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 0.5rem;
-    margin-top: 1.1rem;
+  }
+  .video-index a span:first-child {
+    overflow-wrap: anywhere;
+  }
+  .video-count {
+    flex: none;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 959px) {
+    .project-details {
+      --anchor-space: 7.5rem;
+    }
+    .compact-index {
+      display: block;
+      z-index: 20;
+      background: hsl(var(--background));
+      border-block: 1px solid var(--rail);
+    }
+    .compact-index[data-enhanced] {
+      position: sticky;
+      top: 4rem;
+    }
+    .compact-index > summary {
+      padding: 0.7rem 0.25rem;
+      cursor: pointer;
+      color: hsl(var(--foreground));
+      font-size: 0.86rem;
+      font-weight: 550;
+    }
+    .compact-index[open] {
+      border-radius: 0 0 0.8rem 0.8rem;
+      box-shadow: 0 6px 12px rgb(0 0 0 / 0.06);
+    }
+    .compact-index + .experience-group .group-heading {
+      border-top: 0;
+    }
   }
 </style>

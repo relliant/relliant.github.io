@@ -1,18 +1,38 @@
 ---
-import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import { GlassLink } from '@/components/portfolio/GlassActions'
 
-const meta = {
-  description: 'Not found',
-  title: '404'
-}
+const meta = { description: 'Page not found', title: '404' }
 ---
 
 <PageLayout {meta}>
-  <div class='px-4 py-10 text-center sm:px-6 lg:px-8'>
-    <h1 class='block text-7xl font-bold sm:text-9xl'>404</h1>
-    <p class='mt-3 text-muted-foreground'>Oops, something went wrong.</p>
-    <p class='text-lg'>Sorry, we couldn't find your page.</p>
-    <Button title='Back to home' href='/' variant='ahead' class='mt-5' />
-  </div>
+  <main class='missing-page'>
+    <h1>404</h1>
+    <p>Page not found.</p>
+    <GlassLink client:visible href='/' label='Back to home' icon='back' />
+  </main>
 </PageLayout>
+
+<style>
+  .missing-page {
+    min-height: 60vh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.1rem;
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+  .missing-page h1 {
+    margin: 0;
+    font:
+      400 clamp(5rem, 14vw, 10rem)/1 'Cal Sans',
+      var(--body-font);
+    letter-spacing: -0.045em;
+  }
+  .missing-page p {
+    margin: 0 0 0.65rem;
+    font-size: 1.15rem;
+    color: hsl(var(--muted-foreground));
+  }
+</style>

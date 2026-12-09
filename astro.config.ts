@@ -1,4 +1,6 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import react from '@astrojs/react'
+import tailwindcss from '@tailwindcss/vite'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
@@ -99,7 +101,9 @@ export default defineConfig({
   },
 
   // [Integrations]
+  vite: { plugins: [tailwindcss()] },
   integrations: [
+    react(),
     // astro-pure will automatically add sitemap, mdx & unocss
     // sitemap(),
     // mdx(),

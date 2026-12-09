@@ -1,3 +1,10 @@
+import type { PortfolioLanguage } from './portfolio-types'
+
+export const noPublicDemo = {
+  en: 'No public demo linked on this page yet.',
+  zh: '本页暂未收录公开演示。'
+}
+
 type BilingualText = [en: string, zh: string]
 
 type Film = {
@@ -146,6 +153,16 @@ const filmsByProject: Record<string, Film[]> = {
       ]
     }
   ],
+  'atom-pico-teleoperation': [
+    {
+      key: 'pico-teleoperation-hardware',
+      title: ['Whole-body PICO teleoperation on hardware', 'PICO 全身遥操作真机演示'],
+      caption: [
+        'The operator wearing a PICO headset and the humanoid are in the same shot. On a support rig, the robot follows the operator’s steps, arm movements and squat.',
+        '佩戴 PICO 头显的操作者与人形机器人同框。机器人连着保护架，跟随操作者迈步、抬臂和下蹲。'
+      ]
+    }
+  ],
   'supermimic-reproduction': [
     {
       key: 'supermimic-playback',
@@ -153,14 +170,6 @@ const filmsByProject: Record<string, Film[]> = {
       caption: [
         'A recorded walking reference drives this simulation-to-simulation test of the reproduced policy.',
         '用录制的行走动作作为参考，在 MuJoCo 中验证复现策略的仿真迁移。'
-      ]
-    },
-    {
-      key: 'supermimic-pico',
-      title: ['Tracking a live PICO reference', 'PICO 在线参考的仿真跟踪'],
-      caption: [
-        'Here the input comes from PICO. The simulated humanoid follows the changing arm and upper-body pose.',
-        '这一段改用 PICO 实时输入，观察仿真机器人如何跟踪手臂与上身姿态。'
       ]
     }
   ],
@@ -235,7 +244,7 @@ const filmsByProject: Record<string, Film[]> = {
   ]
 }
 
-export function getProjectFilms(projectId: string, lang: 'en' | 'zh') {
+export function getProjectFilms(projectId: string, lang: PortfolioLanguage) {
   const index = lang === 'en' ? 0 : 1
   return (filmsByProject[projectId] ?? []).map((film) => ({
     src: film.src ?? `/videos/project-films/${film.key}.mp4`,
