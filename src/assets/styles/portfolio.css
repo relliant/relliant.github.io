@@ -412,7 +412,7 @@ body.portfolio-page #main-container {
 
 @media (max-width: 799px) and (scripting: none) {
   .portfolio-page #main-container > header-component {
-    position: static;
+    position: relative;
     display: grid;
     justify-content: stretch;
     gap: 0.25rem;
