@@ -9,9 +9,10 @@ type Props = SiteMeta
 const { articleDate, description, ogImage, title } = Astro.props
 
 const siteTitle = `${title} ${config.titleDelimiter} ${config.title}`
-const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url).href
 const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/'
+const isNotFound = normalizedPath === '/404' || normalizedPath === '/404.html'
+const canonicalURL = new URL(isNotFound ? '/404.html' : Astro.url.pathname, Astro.site)
+const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url).href
 const alternatePathMap: Record<string, string> = {
   '/': '/zh',
   '/projects': '/zh/projects',
@@ -67,6 +68,7 @@ const ogLocale = isZh ? 'zh_CN' : config.locale.attrs
 }
 
 {/* Primary Meta Tags */}
+{isNotFound && <meta name='robots' content='noindex, follow' />}
 <meta content={siteTitle} name='title' />
 <meta content={description} name='description' />
 <meta content={config.author} name='author' />
