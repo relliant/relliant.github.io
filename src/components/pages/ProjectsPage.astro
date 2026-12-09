@@ -186,7 +186,9 @@ const backHref = isZh ? '/zh' : '/'
       <section aria-labelledby={project.id}>
         <h2 id={project.id} class='scroll-mt-20'>{project.title}</h2>
         <p>{project.summary}</p>
-        <p>{project.detail}</p>
+        {(Array.isArray(project.detail) ? project.detail : [project.detail]).map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
         <div class='not-prose flex flex-wrap gap-2'>
           {project.links.map((link) => (
             <Button title={link.label} href={link.href} variant='ahead' />

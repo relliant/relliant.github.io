@@ -58,6 +58,45 @@ export function getPublicProjects(lang: 'en' | 'zh') {
       ]
     },
     {
+      id: 'robot-learning-data-pipeline',
+      title: text(
+        'Data pipeline for robot pretraining and post-training',
+        '具身模型预训练与后训练数据管线'
+      ),
+      summary: text(
+        'Built an OSS-to-LeRobot converter for a pretraining corpus of about 20,000 hours of robot trajectories. For post-training, I curated teleoperation demonstrations and generated pick-and-place trajectories in simulation.',
+        '为约 2 万小时的多任务预训练轨迹搭建从 OSS 到 LeRobot 的批量转换管线。后训练阶段，筛选真机遥操示范，并在仿真中生成抓放轨迹。'
+      ),
+      detail: [
+        text(
+          'I validated episodes at ingestion, mapped end-effector poses to find gaps in workspace coverage, and used model annotations to split long trajectories into subtasks. For medicine retrieval, I compared joint traces with camera footage to check drawer-opening paths, target visibility and whether a grasp succeeded on the first attempt. The post-training sets contained 763 selected demonstrations for medicine retrieval and 303 for book retrieval.',
+          '入库时逐批校验数据，用末端位姿分布找出采集盲区，并用模型标注的子任务边界切分长轨迹。筛选取药示范时，对照关节曲线和相机回放检查开屉路径、目标是否持续可见，以及抓取是否一次完成。后训练最终选用 763 条取药示范和 303 条取书示范。'
+        ),
+        text(
+          'I reproduced a GRAIL tabletop grasp in Isaac Lab and rendered first-person RGB-D with a virtual head camera. For RX101 mobile pick-and-place, I retargeted Kimodo motions and refined the arm path from the pose where the robot actually stopped in simulation. I replayed the controls in MuJoCo to check balance, clearance from the table, sustained gripper contact and final object placement. The simulation work produced over 3,000 stationary tabletop trajectories and over 200 mobile manipulation trajectories.',
+          '在 Isaac Lab 复现 GRAIL 桌面抓取，用头部虚拟相机生成第一视角 RGB-D。为 RX101 合成移动抓放轨迹时，将 Kimodo 动作重定向到机器人，再从仿真中实际停稳的姿态优化手臂轨迹。在 MuJoCo 中重放控制序列，检查机器人是否站稳、机身是否碰桌、夹爪能否持续夹持，以及物体是否落入目标区。共生成 3,000 多条原地桌面操作轨迹和 200 多条移动操作轨迹，均为仿真数据。'
+        ),
+        text(
+          'For SONIC v1.1, I regenerated action labels from the original motion references for 1,533 historical trajectories across 13 tasks. The public batch demo uses synthetic records to show how labels are generated and why some rows are skipped.',
+          '为适配 SONIC v1.1，从原始动作参考重新生成标签，复用了 13 类任务的 1,533 条历史轨迹。公开的批量演示使用合成记录，逐行展示标签如何生成，以及有些行为什么无法导出。'
+        )
+      ],
+      links: [
+        {
+          label: text('Try SONIC batch relabeling (Chinese)', '体验 SONIC 批量重标注'),
+          href: 'https://relliant.github.io/motion-data-reuse-demo/#pipeline'
+        },
+        {
+          label: text('GRAIL tabletop retargeting for RX', 'GRAIL 桌面抓取的 RX 重定向说明'),
+          href: 'https://github.com/relliant/GRAIL/blob/main/RX_USAGE.md'
+        },
+        {
+          label: text('SONIC version migration details', 'SONIC 跨版本复用详情'),
+          href: '#sonic-data-reuse'
+        }
+      ]
+    },
+    {
       id: 'sonic-data-reuse',
       title: text(
         'Reusing motion demonstrations across SONIC versions',
