@@ -36,6 +36,7 @@ const isZh = lang === 'zh'
               playsinline
               preload='none'
               poster={film.poster}
+              style={film.aspectRatio ? { '--film-aspect': film.aspectRatio } : undefined}
               aria-labelledby={`${projectId}-film-${index}`}
               aria-describedby={`${projectId}-caption-${index}`}
             >
@@ -114,6 +115,11 @@ const isZh = lang === 'zh'
     object-fit: contain;
     border-radius: 0.9rem;
     background: #101114;
+  }
+  @media (min-width: 621px) {
+    video {
+      aspect-ratio: var(--film-aspect, 16 / 9);
+    }
   }
   video:focus-visible {
     outline: 3px solid hsl(var(--primary));

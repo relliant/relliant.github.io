@@ -1,6 +1,8 @@
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassActionRow, useGlassTint } from '@/components/portfolio/GlassActions'
 
+import type { PortfolioLanguage } from '../../portfolio-types'
+
 interface ActionProps {
   projects: string
   contact: string
@@ -75,11 +77,56 @@ export function HomeActions({ projects, contact, moreAbout, aboutHref }: ActionP
   )
 }
 
+export function ProjectFilters({
+  lang,
+  listId,
+  counts
+}: {
+  lang: PortfolioLanguage
+  listId: string
+  counts: { all: number; films: number; demo: number }
+}) {
+  const tint = useGlassTint()
+  const zh = lang === 'zh'
+  const options = [
+    ['all', zh ? '全部' : 'All'],
+    ['films', zh ? '有录像' : 'With video'],
+    ['demo', zh ? '在线演示' : 'Online demos']
+  ] as const
+  return (
+    <fieldset className='project-filter' data-pagefind-ignore=''>
+      <legend className='sr-only'>{zh ? '筛选补充作品' : 'Filter additional projects'}</legend>
+      <GlassActionRow>
+        {options.map(([value, label]) => (
+          <span className='filter-option' key={value}>
+            <input
+              className='sr-only'
+              type='radio'
+              name={`${listId}-filter`}
+              value={value}
+              id={`${listId}-${value}`}
+              defaultChecked={value === 'all'}
+              aria-controls={listId}
+            />
+            <GlassButton asChild size='md' tint={tint}>
+              <label htmlFor={`${listId}-${value}`}>
+                <span className='filter-mark' aria-hidden='true' />
+                {label}
+                <span className='filter-count'>{counts[value]}</span>
+              </label>
+            </GlassButton>
+          </span>
+        ))}
+      </GlassActionRow>
+    </fieldset>
+  )
+}
+
 export function FilmButton({ label }: { label: string }) {
   return (
     <GlassButton
       asChild
-      size='lg'
+      size='md'
       tint={useGlassTint()}
       iconPosition='start'
       icon={

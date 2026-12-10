@@ -54,7 +54,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1rem;
-  margin: 1.2rem 0 1.7rem;
+  margin: 1.2rem 0 0;
 }
 .home .text-link,
 .home .resource-link {
@@ -72,72 +72,215 @@
   text-underline-offset: 0.2em;
 }
 
-.home .hero-film {
-  display: block;
-  overflow: hidden;
-  border-radius: 1.75rem;
-  padding: clamp(1rem, 2.1vw, 1.75rem);
-  color: hsl(var(--foreground));
-  background: hsl(var(--muted));
+.home-reel {
+  --reel-hue: 165;
+  --reel-accent: hsl(var(--reel-hue) 50% 31%);
+  --reel-grid: hsl(var(--reel-hue) 25% 50% / 0.075);
+  container: reel / inline-size;
+  min-width: 0;
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+  border: 1px solid var(--rail);
+  border-radius: 1.5rem;
+  background-color: color-mix(in srgb, hsl(var(--card)), var(--reel-accent) 10%);
+  background-image:
+    linear-gradient(90deg, var(--reel-grid) 1px, transparent 1px),
+    linear-gradient(var(--reel-grid) 1px, transparent 1px);
+  background-size: 1.6rem 1.6rem;
 }
-.home .film-stage {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(0.8rem, 2.4vw, 2.25rem) clamp(0.1rem, 2.2vw, 2rem) clamp(1rem, 2.8vw, 2.5rem);
+.home-reel[data-tone='iris'] {
+  --reel-hue: 257;
 }
-.home .stage-grid {
-  position: absolute;
-  z-index: -1;
-  inset: -0.65rem;
-  overflow: hidden;
-  pointer-events: none;
+.home-reel[data-tone='amber'] {
+  --reel-hue: 37;
 }
-.home .film-frame {
-  position: relative;
-  overflow: hidden;
-  max-width: 37rem;
-  margin-inline: auto;
-  border-radius: 0.875rem;
+.dark .home-reel {
+  --reel-accent: hsl(var(--reel-hue) 52% 70%);
 }
-.home .film-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.home .film-shade {
-  position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(transparent, rgb(5 7 10 / 0.4));
-  pointer-events: none;
-}
-.home .film-control {
-  --glass-tint: #151820;
-  position: absolute;
-  right: clamp(0.4rem, 1.1vw, 0.95rem);
-  bottom: clamp(0.4rem, 1.1vw, 0.95rem);
+.reel-header,
+.reel-caption,
+.reel-list-label {
   display: flex;
-}
-.home .film-caption {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 0.65rem;
 }
-.home .film-caption strong {
+.reel-header {
+  margin-bottom: 0.8rem;
+}
+.home .reel-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.18rem;
+}
+.reel-header h2 svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--reel-accent);
+}
+.reel-header .text-link {
+  min-height: 2rem;
+}
+.reel-deck {
+  display: grid;
+  align-items: start;
+  gap: 0.85rem 1rem;
+}
+.reel-screen,
+.reel-playlist {
+  min-width: 0;
+}
+.reel-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0.85rem;
+  object-fit: contain;
+  background: #11161a;
+}
+.reel-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.reel-launch {
+  cursor: pointer;
+}
+.reel-play {
+  --glass-tint: #151820;
+  display: flex;
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+}
+.reel-frame:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.reel-caption {
+  margin-top: 0.6rem;
+}
+.reel-caption strong {
   font-family: var(--display-font);
   font-weight: var(--display-weight);
-  font-size: 1.18rem;
+  font-size: 1.04rem;
   line-height: 1.35;
 }
-.home .round-arrow {
+.reel-caption button {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.home .reel-description,
+.home .reel-error {
+  margin-top: 0.5rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.reel-error a {
+  text-decoration: underline;
+}
+.reel-playlist {
   display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.reel-list-label {
+  grid-column: 1 / -1;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.76rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.reel-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.45rem;
+  border: 1px solid var(--rail);
+  border-radius: 0.75rem;
+  background: hsl(var(--card) / 0.78);
+  color: hsl(var(--foreground));
+  text-align: start;
+  cursor: pointer;
+}
+.reel-choice img {
   flex: none;
-  width: 2.2rem;
-  height: 2.2rem;
-  place-items: center;
-  border-radius: 50%;
-  background: hsl(var(--foreground) / 0.035);
-  font-size: 1.05rem;
+  width: 3.6rem;
+  height: 2.5rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+.reel-choice strong,
+.reel-choice small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.reel-choice strong {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.reel-choice small {
+  margin-top: 0.15rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+.reel-choice:is([aria-pressed='true'], [data-initial]) {
+  border-color: var(--reel-accent);
+  box-shadow: inset 2px 0 var(--reel-accent);
+  background: hsl(var(--card));
+}
+@media (hover: hover) {
+  .reel-choice:hover {
+    background: hsl(var(--card));
+    border-color: var(--reel-accent);
+  }
+}
+@container reel (max-width: 27.99rem) {
+  .reel-deck:not([data-playing]) .reel-description {
+    display: none;
+  }
+}
+@container reel (min-width: 17rem) and (max-width: 37.99rem) {
+  .reel-playlist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .reel-choice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .reel-choice strong {
+    font-size: 0.8rem;
+    word-break: keep-all;
+  }
+  .reel-choice img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.6;
+  }
+}
+@container reel (min-width: 28rem) {
+  .reel-frame {
+    aspect-ratio: var(--reel-aspect, 16 / 9);
+  }
+}
+@container reel (min-width: 38rem) {
+  .reel-deck:not([data-playing]) {
+    grid-template-columns: minmax(0, 2.15fr) minmax(12rem, 1fr);
+  }
+  .reel-deck[data-playing] .reel-playlist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .home .projects {
   margin-top: 2.4rem;
@@ -226,6 +369,10 @@
 .home .project-image[href$='#wla-g1-deployment-films'] img {
   object-position: center top;
 }
+.home .project-image[href$='#embodied-agent-evaluation-films'] img {
+  object-fit: contain;
+  background: #11161a;
+}
 .home .film-strip {
   position: absolute;
   inset: auto 0 0;
@@ -259,6 +406,50 @@
   color: hsl(var(--muted-foreground));
   font-size: 0.81rem;
   line-height: 1.55;
+}
+.project-filter {
+  display: none;
+  min-inline-size: 0;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+}
+@supports selector(:has(*)) {
+  .project-filter {
+    display: block;
+  }
+  .projects:has(.project-filter input[value='films']:checked) .supplemental > :not(.has-film),
+  .projects:has(.project-filter input[value='demo']:checked) .supplemental > :not(.has-demo) {
+    display: none;
+  }
+}
+.project-filter .action-buttons {
+  width: fit-content;
+}
+.filter-option {
+  position: relative;
+  display: inline-flex;
+}
+.filter-option label {
+  gap: 0.38rem;
+  padding-inline: 0.75rem;
+}
+.filter-option input:focus-visible + label {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.filter-mark {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.filter-option input:checked + label .filter-mark {
+  background: currentColor;
+}
+.filter-count {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
 }
 .home .supplemental {
   grid-template-columns: 1fr;
@@ -341,32 +532,6 @@
   .home .supplemental .project-card.has-film {
     grid-template-columns: 1fr;
   }
-  .home .hero-film {
-    padding: 0.9rem;
-    border-radius: 1.5rem;
-  }
-  .home .film-frame {
-    overflow: visible;
-  }
-  .home .film-frame img {
-    border-radius: inherit;
-  }
-  .home .film-shade {
-    display: none;
-  }
-  .home .film-control {
-    --glass-tint: hsl(var(--card));
-    position: static;
-    justify-content: center;
-    margin-top: 0.85rem;
-  }
-  .home .film-caption strong {
-    font-size: 1.06rem;
-  }
-  .home .round-arrow {
-    width: 1.9rem;
-    height: 1.9rem;
-  }
   .home .actions {
     gap: 0.45rem 0.75rem;
   }
@@ -380,6 +545,13 @@
   }
 }
 @media (forced-colors: active) {
+  .reel-choice:is([aria-pressed='true'], [data-initial]) {
+    outline: 2px solid Highlight;
+  }
+  .filter-option input:checked + label .filter-mark {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
   .home .play-mark {
     background: LinkText;
     forced-color-adjust: none;

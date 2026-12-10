@@ -1,6 +1,7 @@
 ---
 import type { PortfolioGroup, PortfolioLanguage } from '../../portfolio-types'
 import { getProjectFilms, noPublicDemo } from '../../project-films'
+import { ProjectFilters } from './HomeGlass'
 
 interface Props {
   group: PortfolioGroup
@@ -9,6 +10,13 @@ interface Props {
 }
 const { group, lang, projectHref } = Astro.props
 const isZh = lang === 'zh'
+const listId = `${group.id}-list`
+const cards = group.items.map((project) => {
+  const filmProjectId = project.featuredFilmProjectId ?? project.id
+  const films = getProjectFilms(filmProjectId, lang)
+  const demo = project.links.find((link) => link.kind === 'demo')
+  return { project, filmProjectId, films, demo }
+})
 ---
 
 <section class='projects' aria-labelledby={group.id}>
@@ -26,19 +34,30 @@ const isZh = lang === 'zh'
       </p>
     )
   }
-  <div class:list={['project-grid', { supplemental: group.supplementary }]}>
+  {
+    group.supplementary && (
+      <ProjectFilters
+        client:visible
+        {lang}
+        {listId}
+        counts={{
+          all: cards.length,
+          films: cards.filter((card) => card.films.length > 0).length,
+          demo: cards.filter((card) => card.demo).length
+        }}
+      />
+    )
+  }
+  <div id={listId} class:list={['project-grid', { supplemental: group.supplementary }]}>
     {
-      group.items.map((project) => {
-        const filmProjectId = project.featuredFilmProjectId ?? project.id
-        const films = getProjectFilms(filmProjectId, lang)
+      cards.map(({ project, filmProjectId, films, demo }) => {
         const firstFilm = films[0]
-        const demo = project.links.find((link) => link.kind === 'demo')
         const resource = demo ?? project.links[0]
         const filmLabel = isZh
           ? `观看 ${films.length} 段录像`
           : `Watch ${films.length} ${films.length === 1 ? 'video' : 'videos'}`
         return (
-          <article class:list={['project-card', { 'has-film': firstFilm }]}>
+          <article class:list={['project-card', { 'has-film': firstFilm, 'has-demo': demo }]}>
             {firstFilm && (
               <a
                 class='project-image'

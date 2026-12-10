@@ -1,8 +1,9 @@
 ---
 import { Image } from 'astro:assets'
 
-import { FilmButton, HomeActions } from '@/components/home/HomeGlass'
+import { HomeActions } from '@/components/home/HomeGlass'
 import HomeProjectGroup from '@/components/home/HomeProjectGroup.astro'
+import HomeReel from '@/components/home/HomeReel'
 import ProjectIndex from '@/components/projects/ProjectIndex.astro'
 import portrait from '@/assets/prof.png'
 
@@ -30,12 +31,34 @@ const supplement = groups.find((group) => group.supplementary)!
 const publications = resumeGroups
   .flatMap((group) => group.items)
   .filter((project) => project.publication)
-const heroProjectId = 'atom-pico-teleoperation'
-const heroFilm = getProjectFilms(heroProjectId, lang)[0]
+const reelHeading = text('Demo reel', '项目演示')
+const reelProjects = [
+  {
+    id: 'atom-pico-teleoperation',
+    label: text('PICO teleop', 'PICO 遥操作'),
+    note: text('Tienkung · Hardware', '天工 · 真机'),
+    tone: 'jade'
+  },
+  {
+    id: 'embodied-agent-evaluation',
+    label: text('Agent evaluation', 'Agent 评测'),
+    note: text('Simulation', '仿真'),
+    tone: 'iris'
+  },
+  {
+    id: 'wla-g1-deployment',
+    label: text('G1 tabletop test', 'G1 桌面操作'),
+    note: text('Revo2 · Hardware', 'Revo2 · 真机'),
+    tone: 'amber'
+  }
+] as const
+const reelClips = reelProjects.flatMap((project) => {
+  const film = getProjectFilms(project.id, lang)[0]
+  return film ? [{ ...project, ...film, href: `${projectHref}#${project.id}-films` }] : []
+})
 const overview = text('Profile', '个人简介')
 const education = text('Education', '教育经历')
 const academic = text('Publications and Professional Skills', '学术论文与专业技能')
-const viewFilm = text('Watch demo', '观看演示')
 const intro = [
   text(
     'At Mondo Robotics I worked on a hierarchical execution framework for embodied agents, reproduced and evaluated VLA/WAM manipulation models, and deployed them on robots. I built the agentic_robotics cross-engine evaluation framework. At Shenzhen University, I used AgentOS to implement exhibition tours and stationary grasping on a full-size humanoid.',
@@ -104,6 +127,7 @@ const skills = [
 ]
 const sections = [
   { id: 'home-title', label: overview },
+  ...(reelClips.length ? [{ id: 'reel-heading', label: reelHeading }] : []),
   { id: 'education-title', label: education },
   ...resumeGroups,
   { id: 'publications-title', label: academic },
@@ -135,54 +159,13 @@ const sections = [
         <HomeActions
           client:load
           projects={text('Projects', '项目')}
-          contact={text('Contact options', '联系方式')}
+          contact={text('Contact', '联系方式')}
           moreAbout={text('More about me', '了解更多')}
           {aboutHref}
         />
-        {intro.map((paragraph) => <p class='intro'>{paragraph}</p>)}
       </div>
-      {
-        heroFilm && (
-          <a
-            class='hero-film'
-            href={`${projectHref}#${heroProjectId}-films`}
-            aria-label={`${viewFilm} · ${heroFilm.title}`}
-          >
-            <div class='film-stage'>
-              <div class='stage-grid' aria-hidden='true'>
-                {Array.from({ length: 19 }, (_, i) => (
-                  <i style={{ left: `calc(50% + ${(i - 9) * 2.5}rem)` }} />
-                ))}
-                {Array.from({ length: 13 }, (_, i) => (
-                  <b style={{ top: `calc(50% + ${(i - 6) * 2.5}rem)` }} />
-                ))}
-              </div>
-              <div class='film-frame'>
-                <img
-                  src={heroFilm.poster}
-                  alt=''
-                  width={1000}
-                  height={554}
-                  loading='eager'
-                  fetchpriority='high'
-                />
-                <span class='film-shade' aria-hidden='true' />
-                <span class='film-control'>
-                  <FilmButton client:visible label={viewFilm} />
-                </span>
-              </div>
-            </div>
-            <div class='film-caption'>
-              <>
-                <strong>{heroFilm.title}</strong>
-                <span class='round-arrow' aria-hidden='true'>
-                  →
-                </span>
-              </>
-            </div>
-          </a>
-        )
-      }
+      <HomeReel client:load clips={reelClips} heading={reelHeading} {lang} />
+      <div>{intro.map((paragraph) => <p class='intro'>{paragraph}</p>)}</div>
     </section>
 
     <section class='detail-section' aria-labelledby='education-title'>

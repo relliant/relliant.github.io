@@ -10,6 +10,7 @@ type BilingualText = [en: string, zh: string]
 type Film = {
   key: string
   src?: string
+  aspectRatio?: number
   title: BilingualText
   caption: BilingualText
 }
@@ -17,11 +18,12 @@ type Film = {
 const filmsByProject: Record<string, Film[]> = {
   'embodied-agent-evaluation': [
     {
-      key: 'agent-box-debug',
-      title: ['The box from two viewpoints', '搬箱调试的两个视角'],
+      key: 'agent-obstacle-evaluation',
+      aspectRatio: 1920 / 540,
+      title: ['An obstacle-course evaluation', '障碍场景中的 Agent 评测'],
       caption: [
-        'The robot camera and spectator view show the same HumanoidArena simulation. This excerpt records a failed box-carrying trial.',
-        '并排回看 HumanoidArena 同一回合的机器人相机和旁观视角。这段记录用于排查一次搬箱失败。'
+        'A simulated robot moves among obstacles toward a marked area. The public process sidebar shows model events and checks alongside the third-person view.',
+        '仿真机器人在障碍物之间向标记区域移动。第三人称画面旁的公开过程侧栏展示模型事件及检查记录。'
       ]
     },
     {
@@ -249,6 +251,7 @@ export function getProjectFilms(projectId: string, lang: PortfolioLanguage) {
   return (filmsByProject[projectId] ?? []).map((film) => ({
     src: film.src ?? `/videos/project-films/${film.key}.mp4`,
     poster: `/images/project-films/${film.key}.webp`,
+    aspectRatio: film.aspectRatio,
     title: film.title[index],
     caption: film.caption[index]
   }))

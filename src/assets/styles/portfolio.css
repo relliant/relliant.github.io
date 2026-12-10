@@ -321,15 +321,15 @@ body.portfolio-page #main-container {
   overflow: hidden;
   pointer-events: none;
 }
-.portfolio-page :is(.action-grid, .stage-grid) :is(i, b) {
+.portfolio-page .action-grid :is(i, b) {
   position: absolute;
 }
-.portfolio-page :is(.action-grid, .stage-grid) i {
+.portfolio-page .action-grid i {
   inset-block: 0;
   width: 1px;
   background: linear-gradient(transparent, var(--rail) 28%, var(--rail) 72%, transparent);
 }
-.portfolio-page :is(.action-grid, .stage-grid) b {
+.portfolio-page .action-grid b {
   inset-inline: 0;
   top: 26%;
   height: 1px;
