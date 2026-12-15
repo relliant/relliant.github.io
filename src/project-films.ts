@@ -28,10 +28,10 @@ const filmsByProject: Record<string, Film[]> = {
     },
     {
       key: 'agent-arena-views',
-      title: ['Five HumanoidArena trials', 'HumanoidArena 的五段场景回放'],
+      title: ['HumanoidArena: Walking to a sofa and sitting down', 'HumanoidArena：走到沙发旁坐下'],
       caption: [
-        'Excerpts from separate trials show the robot near objects, a table seen from the robot camera, a doorway, a sofa and an obstacle course.',
-        '五个独立片段依次展示场景中的机器人、从机器人相机看到的桌面、门前、沙发旁和障碍区的动作。'
+        'About 10 seconds in, the simulated robot walks around the boxes, steps between the coffee table and the sofa, turns and sits down. The sidebar shows model events alongside the video.',
+        '约第 10 秒起，仿真机器人绕过纸箱，走到茶几与沙发之间，转身坐下。右侧同步显示模型事件。'
       ]
     },
     {
