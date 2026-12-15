@@ -37,19 +37,12 @@ export function getProjectGroups(lang: PortfolioLanguage): PortfolioGroup[] {
           detail: [
             {
               label: text(
-                'Multi-agent orchestration and safety boundaries',
-                '多角色 Agent 编排与安全边界'
+                'ATLAS architecture and adaptive mode switching',
+                'ATLAS 架构实现与自适应模式切换'
               ),
               text: text(
-                'For the box-shelving task, I aligned the demonstration video with 50 Hz motion references by timestamp. The model identified seven stages from approach and contact through lifting, carrying, placing, releasing and withdrawing the hands. Local checks verified stage order and reference-motion provenance. During execution, the model called SAM3 through an allowlist, checked the current stage against recent observations, and planned the next step.',
-                '以搬箱上架为例，将机器人示范视频与 50 Hz 动作参考按时间戳对齐，由模型划分接近、接触、抬升、搬运、放置、松手与撤手七个阶段。本地校验阶段顺序及参考动作来源。在线执行时，模型通过白名单调用 SAM3，依据近期观测复核当前阶段的结果，再规划下一步。'
-              )
-            },
-            {
-              label: text('Motion correction and task retries', '动作修正与任务重试'),
-              text: text(
-                'Keeping the low-level ScaleBFM weights frozen, I learned small corrections from the difference between commanded and actual positions of both end effectors during approach and stable grasping. If the high-level planner proposed changing completion criteria, I compared the old and new criteria on the same observations and enabled the revision only on the next retry.',
-                '保持底层 ScaleBFM 权重冻结，在接近和抓稳箱子的阶段，根据双手末端指令与实际位置的偏差学习小幅修正。若高层规划器提出修改完成条件，则用同一批观测比较新旧条件，到下一次重试时才启用修订。'
+                'Based on the ATLAS Humanoid paper, I built a multi-role Agent Harness for task compilation, online planning, outcome review and slow revision. To evaluate the model under realistic perception constraints, I restricted it to SAM3 segmentation and evidence metadata and blocked access to simulated object ground truth. I enabled the model to switch among three ScaleBFM tracking modes by task stage. For fine control, I combined mode switching with fast adaptation of bimanual TCP residuals while keeping ScaleBFM frozen.',
+                '基于 ATLAS Humanoid 论文搭建含任务编译、在线规划、结果复核与慢修订的多角色 Agent Harness，约束模型仅调用 SAM3 视觉分割与证据元数据、禁止读取仿真物体真值，确保评测反映真实能力；在此基础上扩展模式切换机制，由模型按任务阶段在底层 ScaleBFM 提供的 3 种追踪模式间自主选择切换，结合冻结 ScaleBFM 下双手 TCP 残差快适应实现精细控制。'
               )
             },
             {
@@ -58,15 +51,18 @@ export function getProjectGroups(lang: PortfolioLanguage): PortfolioGroup[] {
                 '跨引擎评测 Harness 与系统排障'
               ),
               text: text(
-                'I isolated the cuRobo, GVHMR, Isaac Sim, and MuJoCo environments, enabling Unitree G1 with Revo2 / Dex3 dual dexterous hands to switch among 100+ mobile manipulation tasks on both simulation backends. I diagnosed and fixed three-stream rendering group errors in complex scenes, anatomical pelvis mapping errors, and repeated execution of references sharing an ID in the scheduler, and added offline regression checks.',
-                '隔离 cuRobo、GVHMR、Isaac Sim 与 MuJoCo 环境，支持 Unitree G1（Revo2 / Dex3 双灵巧手）在双仿真后端 100+ 移动操作任务间切换评测；定位修复复杂场景三路渲染分组异常、解剖骨盆映射偏差及调度器同 ID 参考重复执行等缺陷，补充离线回归验证。'
+                'I isolated the dependencies of cuRobo, GVHMR and the two simulators. The harness supports switching among 100+ mobile manipulation tasks on Isaac Sim and MuJoCo with a Unitree G1 equipped with Revo2 or Dex3 hands. I used replays to fix rendering group errors across three views, pelvis mapping errors and repeated execution of the same motion reference, then added offline regression checks.',
+                '隔离 cuRobo、GVHMR 及两套仿真环境的依赖。框架支持 Unitree G1 搭配 Revo2 或 Dex3，在 Isaac Sim / MuJoCo 后端切换评测 100+ 项移动操作任务。结合回放修复三路渲染分组异常、骨盆映射偏差和同一参考动作重复执行问题，并加入离线回归验证。'
               )
             },
             {
-              label: text('Orin control bridge and monitoring console', 'Orin 板端控制桥与监控台'),
+              label: text(
+                'Low-latency Orin control bridge and monitoring console',
+                'Orin 低时延控制桥与监控台'
+              ),
               text: text(
-                'I developed atlas_g1_bridge, a C++17 control bridge using Unitree SDK2, CycloneDDS and LCM, with a 5 ms low-level keepalive and L2+B damping protection. I deployed the FP32 TensorRT policy. I connected remote SAM3 segmentation, local depth back-projection, and a web-based pause monitoring console.',
-                '开发 C++17 桥接层 atlas_g1_bridge（Unitree SDK2 / CycloneDDS / LCM，5 ms 低层保活 + L2+B 阻尼防护）与 FP32 TensorRT 策略部署；打通远端 SAM3 分割与本地深度反投影及网页暂停监控台。'
+                'I developed atlas_g1_bridge, a C++17 bridge using Unitree SDK2, CycloneDDS and LCM with a 5 ms low-level keepalive and L2+B damping protection. I deployed the FP32 policy with TensorRT and decoupled high-level planning latency from real-time control. I integrated remote SAM3 segmentation, local depth back-projection and a web console for monitoring and pausing execution.',
+                '开发 C++17 桥接层 atlas_g1_bridge（Unitree SDK2 / CycloneDDS / LCM，5 ms 低层保活 + L2+B 阻尼防护）与 FP32 TensorRT 策略部署，解耦高层规划时延与底层实时控制；打通远端 SAM3 分割、本地深度反投影及网页暂停监控台。'
               )
             }
           ],

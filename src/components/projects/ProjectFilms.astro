@@ -30,7 +30,7 @@ const isZh = lang === 'zh'
       </div>
       <div class='films'>
         {films.map((film, index) => (
-          <figure>
+          <figure class:list={{ portrait: (film.aspectRatio ?? 16 / 9) < 1 }}>
             <video
               controls
               playsinline
@@ -60,6 +60,7 @@ const isZh = lang === 'zh'
 
 <style>
   .film-section {
+    container-type: inline-size;
     margin-top: 1.5rem;
     padding: clamp(0.85rem, 1.8vw, 1.5rem);
     background: hsl(var(--muted));
@@ -119,6 +120,23 @@ const isZh = lang === 'zh'
   @media (min-width: 621px) {
     video {
       aspect-ratio: var(--film-aspect, 16 / 9);
+    }
+  }
+  .portrait video {
+    aspect-ratio: var(--film-aspect);
+    max-width: min(22rem, 40svh);
+    margin-inline: auto;
+  }
+  @container (min-width: 35rem) {
+    .films:has(> .portrait:last-child:nth-child(4)) {
+      grid-template-columns: 7fr 5fr;
+    }
+    .films:has(> .portrait:last-child:nth-child(4)) > figure:first-child {
+      grid-column: 1 / -1;
+    }
+    .portrait:last-child:nth-child(4) {
+      grid-column: 2;
+      grid-row: 2 / span 2;
     }
   }
   video:focus-visible {

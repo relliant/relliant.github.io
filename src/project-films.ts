@@ -41,6 +41,15 @@ const filmsByProject: Record<string, Film[]> = {
         'Four LocoManiLab simulation excerpts show attempts to open the refrigerator, oven and kitchen drawer. The side view makes the motion of each handle visible.',
         '四段 LocoManiLab 仿真回放记录开冰箱、开烤箱和开抽屉的尝试。从侧面可以观察手部与把手的相对位置。'
       ]
+    },
+    {
+      key: 'agent-g1-hardware',
+      aspectRatio: 9 / 16,
+      title: ['G1 tabletop can manipulation', 'G1 真机部署 · 桌面饮料罐操作'],
+      caption: [
+        'Ten hardware clips at 4× speed show the hand reaching for, grasping and tilting the can. In some clips, a person helps reposition the can.',
+        '10 段真机测试，4 倍速播放。灵巧手接近、抓持并倾斜饮料罐，部分片段中有人协助调整罐体位置。'
+      ]
     }
   ],
   'wla-g1-deployment': [
